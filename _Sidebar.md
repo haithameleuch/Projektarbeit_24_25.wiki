@@ -1,9 +1,30 @@
-# 📘 Wiki Navigation
+# 📚 Projekt-Wiki
+
+---
+
+## 📌 Übersicht
 
 - [🏠 Home](Home)
 - [🕒 Projektverlauf](Projektverlauf)
 - [🧠 Lösungsansätze](Lösungsansätze)
 - [💻 Technische Umsetzung](Technische-Umsetzung)
-- [🕹️ Nutzung](Dokumentation-der-Nutzung)
-- [❗ Probleme & Lösungen](Fehleranalysen-und-Herausforderungen)
-- [🖼️ Medien](Screenshots-und-Medien)
+- [🎮 Nutzung & Steuerung](Dokumentation-der-Nutzung)
+- [🐞 Probleme & Lösungen](Fehleranalysen-und-Herausforderungen)
+- [🖼️ Mediengalerie](Screenshots-und-Medien)
+
+---
+
+## 👥 Team
+
+- Haitham El Euch  
+- Thorben Meiswinkel  
+- Arman Niaruhi  
+- Peter Kletschka
+
+---
+
+## 🔧 Technologien
+
+- Unity 6
+- C#, Python
+- Git, GitHub, Discord
