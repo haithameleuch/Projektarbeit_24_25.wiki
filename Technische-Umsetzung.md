@@ -25,7 +25,7 @@ Für die Entwicklung der Gegner-KI haben wir hauptsächlich **Unity ML-Agents** 
 - **NumPy und PyTorch:**  
   - Für Datenvorverarbeitung und Netzwerkberechnungen, insbesondere für komplexere Gegner wie **Ghost** oder **Finder**.
 
-#### Ergebnisse
+#### Wie wenden wir die Libraries an?
 
 - **Nahkampfgegner** wie Bigstalker verfolgen den Spieler flüssig.  
 - **Fernkampfgegner** wie Shooter und Drone nutzen gezielte Projektilangriffe.  
