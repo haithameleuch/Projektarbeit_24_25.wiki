@@ -137,28 +137,6 @@ Im MiniGame gibt es ein Canvas, auf dem der Spieler mit der Maus malen kann. Das
 - Die KI erkennt die gezeichnete Zahl, und die Anzeigetafel zeigt die Entropie jeder Ziffer im Detail an.
 - Wenn der Spieler alle Fragen richtig beantwortet, erhält er den sogenannten **"The One Ring"**, der den Spieler in Bezug auf Schaden und Geschwindigkeit stärker macht.
 
-#### Implementierung im Detail
-
-1. **Fragen-Management (QuestionManager):**  
-   Alle Fragen und Antworten sind als Question-Objekte gespeichert. Beim Spielstart wird eine zufällige Frage angezeigt.
-
-2. **Zeichnen auf dem Canvas (CanvasDraw):**  
-   Der Spieler zeichnet die Antwort auf dem Canvas.
-
-3. **KI-Klassifizierung (Classifier):**  
-   - Die vom Spieler gezeichnete Zahl wird auf 28×28 Pixel skaliert und ggf. invertiert.
-   - Ein neuronales Netzwerk (Unity Sentis / Tensor) verarbeitet das Bild.
-   - Das Modell liefert Wahrscheinlichkeiten für alle Ziffern; die Ziffer mit der höchsten Wahrscheinlichkeit wird als Vorhersage verwendet.
-
-4. **Überprüfung und Belohnung:**  
-   - Vorhergesagte Ziffer wird mit der richtigen Antwort verglichen (CheckAnswer).  
-   - Korrekte Antwort → Zähler erhöht, Fortschritt im UI angezeigt (z. B. „3/10 richtig“).  
-   - Nach einer bestimmten Anzahl korrekter Antworten kann **"The One Ring"** im Spiel spawnen.  
-   - Falsche Antwort → keine Belohnung, Frage kann erneut versucht werden.
-
-5. **UI und Spielerfeedback:**  
-   - Zeigt Erfolgsmeldungen wie „Done!“ oder „You have The One Ring!“  
-   - Das Fragenboard zeigt „No Questions!“ wenn alle Fragen beantwortet sind.
 
 ---
 
@@ -185,39 +163,6 @@ Im MiniGame gibt es ein Canvas, auf dem der Spieler mit der Maus malen kann. Das
 - Der Spieler zeichnet die Glyphen auf dem Canvas.  
 - Die KI erkennt die gezeichnete Glyphe.  
 - Korrekte Zeichnung → Belohnung (z. B. Entfernen der Glyphe aus der Aufgabenliste, Fortschritt im Spiel, Spawn eines Objekts).
-
-#### Implementierung im Detail
-
-1. **Glyph-Management (CanvasDraw / RefGlyph):**  
-   - Alle erwarteten Glyphen werden als Liste von Indizes gespeichert.  
-   - Jede Glyphe ist in einem Dictionary mit einem Namen verknüpft (z. B. 0 → „air“).  
-   - Das Spiel zeigt dem Spieler den Namen der Glyphe an, die er zeichnen soll.  
-   - Nach erfolgreichem Zeichnen wird die Glyphe aus der Liste entfernt.
-
-2. **KI-Klassifizierung (Classifier):**  
-   - Gezeichnete Glyphe wird auf 28×28 Pixel skaliert, in Graustufen konvertiert und normalisiert.  
-   - Ein neuronales Netzwerk (Unity Sentis / Tensor) verarbeitet das Bild und gibt Wahrscheinlichkeiten für alle Glyphen aus.  
-   - Die Glyphe mit der höchsten Wahrscheinlichkeit wird als Vorhersage verwendet.
-
-3. **Dataset für Glyphen-Minispiel:**  
-   - 8 Klassen: „air“, „earth“, „energy“, „fire“, „light“, „power“, „time“, „water“  
-   - Pro Klasse: 250–500 Beispiele  
-   - Aufteilung: 80 % Training, 10 % Test, 10 % Evaluation  
-   - CNN: mehrere Faltungs- und Pooling-Schichten, gefolgt von voll verbundenen Schichten  
-   - Loss-Funktion: Cross-Entropy Loss  
-   - Optimizer: Adam mit Lernrate 0,001  
-   - Analyse: Confusion Matrices zeigen, dass die meisten Klassen korrekt vorhergesagt werden  
-   - Trainingsgenauigkeit: stabilisiert sich nach einigen Epochen bei fast 100 %  
-   - Modell wurde als ONNX-Datei exportiert und in Unity eingebunden
-
-#### UI und Spielerfeedback
-
-- Die aktuelle Glyphe wird im UI angezeigt (z. B. „fire“).  
-- Während des Zeichnens verarbeitet die KI das Bild in Echtzeit und zeigt Wahrscheinlichkeiten für Vorhersagen an.  
-- Fortschritt der Spieleraufgaben wird angezeigt, sodass er sehen kann, welche Glyphen korrekt gezeichnet wurden.  
-- Nach dem Zeichnen aller Glyphen wird ein spezielles Objekt, der **Boss-Ram-Schlüssel**, in der Nähe des Canvas gespawnt.  
-- UI-Meldung: „You have the boss key!“  
-- Wenn keine Glyphen mehr zur Verfügung stehen → „No Glyphs!“
 
 
 ## Items & Inventarsystem
