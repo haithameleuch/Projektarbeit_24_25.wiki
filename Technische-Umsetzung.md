@@ -10,25 +10,23 @@
 
 Für die Entwicklung der Gegner-KI haben wir hauptsächlich **Unity ML-Agents** in Kombination mit **Reinforcement Learning (RL)** eingesetzt. Unity ML-Agents stellt eine Schnittstelle zwischen der Unity-Spielwelt und externen Python-basierten Trainingsskripten bereit und ermöglicht es, KI-Agenten in einer simulierten Umgebung zu trainieren.
 
-#### Komponenten
+#### Frameworks und Libraries
 
 - **Unity ML-Agents Toolkit:**  
-  - Dient als zentrale Plattform zum Trainieren der Gegner.  
+  - Zentrale Plattform zum Trainieren der Gegner.  
   - Unterstützt kontinuierliche und diskrete Aktionen → flüssige Bewegungen und physikbasierte Drehungen.  
   - Belohnungssysteme (Rewards) steuern das Verhalten der Agenten.  
   - Nach dem Training werden die Modelle im **ONNX-Format** exportiert und in Unity für die Echtzeit-Inferenz verwendet.
 
 - **Python:**  
   - Steuert den Trainingsprozess außerhalb von Unity.  
-  - Ermöglicht die Implementierung von Reinforcement-Learning-Algorithmen wie **Proximal Policy Optimization (PPO)**.
+  - Ermöglicht Reinforcement-Learning-Algorithmen wie **Proximal Policy Optimization (PPO)**.
 
 - **NumPy und PyTorch:**  
-  - Werden für Datenvorverarbeitung und Netzwerkberechnungen verwendet.  
-  - Besonders wichtig für komplexere Gegner wie **Ghost** oder **Finder**.
+  - Für Datenvorverarbeitung und Netzwerkberechnungen, insbesondere für komplexere Gegner wie **Ghost** oder **Finder**.
 
-#### Wie wenden wir die Komponente an?
+#### Ergebnisse
 
-Durch diese Kombination konnten wir verschiedene Gegnerarten realistisch abbilden:  
 - **Nahkampfgegner** wie Bigstalker verfolgen den Spieler flüssig.  
 - **Fernkampfgegner** wie Shooter und Drone nutzen gezielte Projektilangriffe.  
 - **Boss-Gegner** wie Spawnling oder Finder kombinieren trainierte Modelle für komplexe Fähigkeiten wie **Spawning** oder **adaptive Pfadfindung**.
@@ -42,21 +40,82 @@ Für die MiniGames haben wir neuronale Netzwerke zur Klassifizierung von Spieler
 #### Frameworks und Libraries
 
 - **Unity Sentis / Tensor:**  
-  - Verarbeitet die gezeichneten Bilder in Echtzeit innerhalb von Unity.  
-  - Die KI liefert Wahrscheinlichkeiten für alle möglichen Ziffern oder Glyphen und erkennt so die korrekt gezeichneten Symbole.
+  - Echtzeit-Verarbeitung der gezeichneten Bilder innerhalb von Unity.  
+  - Liefert Wahrscheinlichkeiten für alle möglichen Ziffern oder Glyphen.
 
 - **Python & PyTorch:**  
-  - Für das Training der Modelle außerhalb von Unity.  
-  - Verwendet **Convolutional Neural Networks (CNN)**, um Ziffern und acht verschiedene Glyphenklassen zuverlässig zu klassifizieren.
+  - Training der Modelle außerhalb von Unity.  
+  - **Convolutional Neural Networks (CNN)** zur Klassifizierung von Ziffern und Glyphen.
 
 - **ONNX-Format:**  
-  - Nach dem Training werden die Modelle exportiert und direkt in Unity zur Echtzeit-Inferenz eingebunden.
+  - Modelle werden exportiert und in Unity für Echtzeit-Inferenz verwendet.
 
 - **Matplotlib / Confusion Matrix:**  
-  - Dient zur Analyse der Klassifikationsleistung während des Trainings (Accuracy, Fehlklassifikationen).
+  - Analyse der Klassifikationsleistung (Accuracy, Fehlklassifikationen).
 
 - **Vortrainiertes MNIST-Modell:**  
-  - Für die Ziffernerkennung im Digit Drawer wurde ein bereits vortrainiertes Modell verwendet, um die Klassifizierung zuverlässig und effizient zu gestalten.
+  - Für die Ziffernerkennung im Digit Drawer zur effizienten Klassifizierung.
+
+---
+
+### Digit Drawer – Implementierungsdetails
+
+1. **Fragen-Management (QuestionManager):**  
+   - Alle Fragen und Antworten als Question-Objekte gespeichert.  
+   - Beim Spielstart wird eine zufällige Frage angezeigt.
+
+2. **Zeichnen auf dem Canvas (CanvasDraw):**  
+   - Spieler zeichnet die Antwort auf dem Canvas.
+
+3. **KI-Klassifizierung (Classifier):**  
+   - Bild wird auf 28×28 Pixel skaliert und ggf. invertiert.  
+   - Neuronales Netzwerk (Unity Sentis / Tensor) verarbeitet das Bild.  
+   - Liefert Wahrscheinlichkeiten für alle Ziffern; die höchste Wahrscheinlichkeit wird als Vorhersage verwendet.
+
+4. **Überprüfung und Belohnung:**  
+   - Vorhergesagte Ziffer wird mit der richtigen Antwort verglichen (CheckAnswer).  
+   - Korrekt → Zähler erhöht, Fortschritt im UI angezeigt („3/10 richtig“).  
+   - Nach einer bestimmten Anzahl korrekter Antworten → **"The One Ring"** wird gespawnt.  
+   - Falsch → keine Belohnung, Frage kann erneut versucht werden.
+
+5. **UI und Spielerfeedback:**  
+   - Meldungen: „Done!“ oder „You have The One Ring!“  
+   - Fragenboard zeigt „No Questions!“.
+
+---
+
+### Glyph Drawer – Implementierungsdetails
+
+1. **Glyph-Management (CanvasDraw / RefGlyph):**  
+   - Alle erwarteten Glyphen als Liste von Indizes gespeichert.  
+   - Jede Glyphe in Dictionary mit Namen (z. B. 0 → „air“).  
+   - Spiel zeigt die Glyphe an, die gezeichnet werden soll.  
+   - Nach erfolgreichem Zeichnen wird die Glyphe aus der Liste entfernt.
+
+2. **KI-Klassifizierung (Classifier):**  
+   - Bild wird auf 28×28 Pixel skaliert, in Graustufen konvertiert und normalisiert.  
+   - Neuronales Netzwerk (Unity Sentis / Tensor) gibt Wahrscheinlichkeiten für alle Glyphen aus.  
+   - Glyphe mit höchster Wahrscheinlichkeit → Vorhersage.
+
+3. **Dataset:**  
+   - 8 Klassen: „air“, „earth“, „energy“, „fire“, „light“, „power“, „time“, „water“.  
+   - Pro Klasse: 250–500 Beispiele.  
+   - Aufteilung: 80 % Training, 10 % Test, 10 % Evaluation.  
+   - CNN: Faltungs- und Pooling-Schichten, gefolgt von voll verbundenen Schichten.  
+   - Loss-Funktion: Cross-Entropy Loss, Optimizer: Adam (Lernrate 0,001).  
+   - Modell als ONNX exportiert und in Unity eingebunden.
+
+4. **Analyse:**  
+   - Confusion Matrix → zeigt wenige Fehlklassifikationen.  
+   - Trainingsgenauigkeit stabilisiert sich nach einigen Epochen bei fast 100 %.
+
+5. **UI und Spielerfeedback:**  
+   - Aktuelle Glyphe wird im UI angezeigt (z. B. „fire“).  
+   - KI verarbeitet Bild in Echtzeit und zeigt Wahrscheinlichkeiten an.  
+   - Fortschritt der Aufgaben wird angezeigt.  
+   - Nach allen korrekten Glyphen → **Boss-Ram-Schlüssel** wird gespawnt.  
+   - UI-Meldung: „You have the boss key!“  
+   - Keine Glyphen mehr → „No Glyphs!“
 
 
 ## Versionierung & Zusammenarbeit
