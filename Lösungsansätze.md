@@ -1,24 +1,26 @@
 ## Dungeon-Generierung
 Da wir einen Dungeon mit unterschiedlich geformten Räumen haben wollten, haben wir uns dafür entschieden, den Dungeon zufällig zu generieren. Das Problem daran war, dass es sehr komplex gewesen wäre, den Dungeon zufällig mit verschieden großen und geformten Räumen zu erstellen, weil die Räume ineinander hätten generiert werden können. Um dieses Problem zu lösen, entschieden wir uns, den Dungeon als Voronoi-Diagramm zufälliger Punkte innerhalb eines Quadrats zu generieren. Die Größe des Quadrats gibt die Dungeon-Größe an und ist wie die Anzahl der Voronoi-Sites konfigurierbar.
 Die Implementierung des Voronoi-Diagramms findet mit Hilfe der Delaunay-Triangulierung statt, da zwischen dem Voronoi-Diagramm und der Triangulierung eine Dualität besteht. Die Delaunay-Triangulierung ist über den Bowyer-Watson-Algorithmus implementiert.
-###Geometrie:
+
+### Geometrie:
 Um die Implementation der Algorithmen zu vereinfachen, sind vier Helfer Klassen geschrieben worden. Diese sind:
 Point
 Edge
 Triangle
 Circle
 
-####Point:
+#### Point:
 Die Point Klasse enthält die Koordinaten des Punktes als zwei Floats, eine Methode zum Vergleich zweier Punkte und eine Methode, um die Distanz zwischen zwei Punkten zu berechnen.
 
-####Edge:
+#### Edge:
 Die Edge-Klasse wird benutzt, um eine Kante anhand von zwei Punkten darzustellen. Neben dem Start- und Endpunkt bekommt jede Edge eine eigene ID, die später bei der Erstellung des Graphen und der Platzierung der Türen verwendet wird. Außerdem gibt es auch hier eine Vergleichsmethode, aber auch eine Methode, die prüft, ob zwei Edges sich schneiden.
 Triangle:
 Das Dreieck wird als Liste von drei Punkten erzeugt, enthält aber auch eine Liste der drei Kanten. Außerdem kann bei einem Dreieck geprüft werden, ob ein Punkt oder eine Kante in dem Dreieck ist, sowie ob sich ein Punkt im Umkreis des Dreiecks befindet.
 
-####Circle:
+#### Circle:
 Diese Klasse speichert einen Kreis durch einen Mittelpunkt und einen Radius und ist eine reine Datenklasse.
-Bowyer-Watson:
+
+### Bowyer-Watson:
 Der Bowyer-Watson-Algorithmus generiert die Delaunay-Triangulierung, indem zunächst ein Super Dreieck generiert wird. Dieses Super Dreieck ist groß genug, dass alle anderen Punkte innerhalb dieses Dreiecks liegen. Danach passieren für jeden Punkt nacheinander die folgenden drei Schritte:
 Füge den Punkt hinzu
 Prüfe welche Dreiecke der Triangulierung verletzt wurden (ein Dreieck gilt als verletzt, wenn ein Punkt der nicht zum Dreieck gehört innerhalb des Umkreises liegt)
@@ -26,7 +28,7 @@ Entferne die verletzten Dreiecke und füge neue hinzu, die eine gültige Triangu
 Sind alle Punkte hinzugefügt worden, werden alle Dreiecke, die einen Punkt des Super Dreiecks beinhalten, entfernt. Dadurch erhalten wir am Ende eine Liste von Dreiecken, die eine Delaunay-Triangulierung ergeben.
 
 
-###Voronoi-Diagramm:
+### Voronoi-Diagramm:
 Um aus der Liste von Dreiecken ein Voronoi-Diagramm zu erstellen, müssen die Umkreismittelpunkte der benachbarten Dreiecke verbunden werden. Falls ein Dreieck keine drei Nachbarn hat (also am Rand der Triangulierung liegt), werden die Mittelsenkrechten jeder Seite ohne Nachbarn gebildet und gehen bis in die Unendlichkeit. Da unser Dungeon aber innerhalb einer Begrenzung liegt, müssen diese Kanten nur bis an die Dungeon Grenze verlängert werden und nicht bis in die Unendlichkeit. Allerdings war es nicht sehr einfach herauszufinden, welche Dreiecke Nachbarn sind, weshalb wir den Algorithmus angepasst haben (mehr zu den Problemen im Kapitel Probleme & Lösungen).
 Wir haben den Algorithmus wie folgt angepasst:
 Bilde die Mittelsenkrechten für jede Seite in jedem Dreieck
@@ -35,7 +37,7 @@ Verbinde die beiden Mittelsenkrechten zu einer längeren Kante
 Verlängere alle Mittelsenkrechten, die nicht mit einer anderen verbunden wurden, bis zum Rand des Dungeons
 Am Ende haben wir eine Liste von Edges, aus denen wir den Dungeon zusammenbauen.
 
-###Dungeon in die Welt setzen:
+### Dungeon in die Welt setzen:
 Die Liste der edges ist bisher nur ein Code-Objekt und noch nichts in der Spielwelt sichtbares. Um den Dungeon nun bespielbar zu machen, haben wir eine Methode geschrieben, die entlang einer Edge Mauern platziert. Diese Methode berechnet als erstes die Länge der Kante, daraus wird berechnet, wie das Mauer Bauteil (“Prefab”) skaliert werden muss und wie viele Mauern benötigt werden. Denn wir setzen nicht eine lange Mauer, sondern mehrere Segmente, um die Platzierung der Türen und zerstörbaren Wände zu vereinfachen. Diese Methode rufen wir für jede Edge in unserem Voronoi-Diagramm auf. Zusätzlich wird an jedem Start- und Endpunkt eine Säule generiert, damit der Schnittpunkt der verschiedenen Mauern überdeckt wird.
 
 ## Gegner-KI und Kampfmechaniken
