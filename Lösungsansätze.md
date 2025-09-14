@@ -232,6 +232,14 @@ Die dritte Unterklasse sind die Consumables. Sie repräsentieren alle Items, die
 #### Glyphs:
 Die vierte und letzte Unterklasse ist die Glyphs-Klasse. Diese Klasse implementiert keine Funktion für die „Use“-Methode und erhält keine neuen Werte. Sie dient lediglich als Daten-Klasse für die Glyphen des Minispiels. So ist es möglich, dass der Spieler die Glyphen in der Spielwelt finden und beim Minispiel zeichnen und damit verlieren kann.
 
+### Inventar:
+Das Inventar lässt sich mit der Taste “I” öffnen, dabei wird die Zeit im Spiel angehalten, sodass keine Interaktion in der Spielwelt möglich ist, sondern nur im Inventar. Bei geöffneten Inventar zeigt sich folgendes Bild:
+
+---
+#Bild einfügen
+---
+
+In dieser Ansicht ist es möglich, durch Linksklick einen der Slots (in diesem Bild hellgrau hinterlegt) zu markieren und dann mit “E” ein Item zu benutzen oder mit “O” ein Item aus dem Inventar zu entfernen, falls ein Item vorhanden ist. Das Verwenden der Items wird so durchgeführt, dass das Inventar die “Use”-Methode des ausgewählten Items aufruft. Das Entfernen der Items löscht ein Item aus dem Item Slot, sollte der Slot danach leer sein, wird er zurück auf “NULL” gesetzt.
 
 ## UI & Navigation
 
