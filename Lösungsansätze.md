@@ -204,6 +204,12 @@ Im MiniGame gibt es ein Canvas, auf dem der Spieler mit der Maus malen kann. Das
 - Die KI erkennt die gezeichnete Glyphe.  
 - Korrekte Zeichnung → Belohnung (z. B. Entfernen der Glyphe aus der Aufgabenliste, Fortschritt im Spiel, Spawn eines Objekts).
 
+### Stats:
+Zuerst hatten wir ein Health-System, welches sich nur mit der Gesundheit beschäftigt hat und kein zentrales Interface bot. Da ein zentrales Interface für die Gesundheit von Spieler und Gegnern aber von Vorteil ist, haben wir uns entschieden, ein neues System zu entwickeln. In der Entwicklung des neuen Systems kam die Überlegung auch, eine zentrale Stelle für den Schaden und die Geschwindigkeit zu machen. Deshalb wurde das Stat-System entwickelt.
+Das Stat-System ist eine Klasse, die zwei Listen von Floats verwaltet. Die eine Liste ist für die maximalen Stats, die andere ist für die momentanen Stats. Zur Verwaltung dieser Listen sind Getter- und Setter-Methoden implementiert und eine Methode, die beim Ausrüsten von Items aufgerufen wird.
+Dabei war wichtig darauf zu achten, dass eine Erhöhung der momentanen Stats nicht den Wert des Maximums überschreitet, um Fehlverhalten vorzubeugen. Außerdem wurde darauf geachtet, dass Stats nicht negativ werden können, weil dadurch Probleme entstehen könnten (Beispielsweise würden die Gegner stärker, je mehr sie abgeschossen werden).
+Die Methode für das Ausrüsten von Items behält im Gegensatz zu den einfachen Setter-Methoden den prozentualen Wert des Stats bei. Dafür haben wir uns entschieden, dass es nicht möglich ist, sich dadurch zu heilen, dass man eine Rüstung immer wieder an- und auszieht. Aber auch, damit nicht durch das Abrüsten der Tod des Spielers verursacht werden kann.
+
 
 ## Items & Inventarsystem
 ### Items:
