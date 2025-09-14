@@ -3,6 +3,9 @@
 ## Architektur (Klassenstruktur, Interfaces)
 
 ## ScriptableObjects & Events
+### Scriptable Objects:
+Die Scriptable Objects in Unity sind Objekte von Klassen, die schon vor Programmstart erstellt werden können. Außerdem sind diese Objekte und auch Änderungen an ihnen persistent. Dadurch eignen sie sich gut dazu, Daten zu speichern, sind aber weniger sinnvoll für alle Anwendungen, in denen sich die Werte häufiger ändern. Für die Items haben wir Scriptable Objects für die Daten eines Items genommen, also den Namen etc., damit wir, um ein neues Item in die Spielwelt zu setzen, nicht komplett neue Objekte erzeugen müssen, sondern nur eine neue Referenz auf das Scriptable Objekt. Ein weiterer Vorteil daran ist, dass eine Item Änderung nur in diesem Scriptable Objekt gemacht werden muss und für alle Items dieses Typs gilt.
+
 
 ## KI & ML-Agents
 
