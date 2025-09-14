@@ -34,3 +34,5 @@ Der Exit-Knopf ist dafür da, um das Spiel zu beenden. Es wird nichts gespeicher
 
 
 ## Bekannte Bugs / Hinweise
+### Übrig behalten von Glyphen:
+Bei unserem Glyphen-Minispiel ist es möglich, wenn die Zeichen auswendig gelernt wurden, zu zeichnen, ohne die Items vorher eingesammelt zu haben. Das birgt für den Spieler keinen Vorteil und als einziger Nachteil, dass das Inventar irgendwann überfüllt sein könnte. Das ist aber auch kein Problem, da Items manuell aus dem Inventar geworfen werden können.
