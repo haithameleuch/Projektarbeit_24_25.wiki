@@ -11,12 +11,12 @@ Im Draw-Modus ist die normale Spielerbewegung deaktiviert, da hier eine separate
 ### Start/Pause-Menü:
 Da Start und Pause Menü ähnliche Funktionen haben, werden diese zusammen behandelt. Die beiden Menüs dienen zur Steuerung des Speicherns, Ladens und neuen Versuchens.
 Dabei ist wichtig zu erwähnen, dass immer nur ein einziger Spielstand gespeichert werden kann. Sollte mehrfach gespeichert werden bleibt nur der letzte erhalten.
-### Pause-Menü:
+#### Pause-Menü:
 Während das Spiel läuft, ist es zu jeder Zeit möglich, mit der Taste [P] das Pause-Menü aufzurufen. Sobald das Pause-Menü geöffnet ist, wird die gesamte Spielwelt eingefroren, sodass Gegner sich nicht mehr bewegen und angreifen, aber auch der Spieler nicht mehr in die Welt eingreifen kann. Stattdessen kann der Spieler drei Knöpfe bedienen oder wieder mit [P] ins Spiel zurückkommen. Die drei Knöpfe sind:
 Save
 Load
 Exit
-### Start-Menü:
+#### Start-Menü:
 Wenn das Spiel gestartet wird, erscheint als erstes der Startbildschirm. Darauf sind drei Knöpfe unterhalb des Titels zu sehen. Diese drei Knöpfe sind:
 Start
 Load
