@@ -206,6 +206,32 @@ Im MiniGame gibt es ein Canvas, auf dem der Spieler mit der Maus malen kann. Das
 
 
 ## Items & Inventarsystem
+###Items:
+Die Items sind Gegenstände, die im Dungeon verteilt werden und dem Spieler bestimmte
+#### Allgemeines:
+Alle Item-Typen haben ihre eigene Unterklasse der abstrakten Item-Klasse. Die Item-Klasse ist eine Scriptable-Object-Klasse, das bedeutet, dass Objekte dieser Klasse von überall in dem Spiel erreichbar sind und deshalb als Datenklassen sehr gut geeignet sind. Alle Items haben gemeinsam, dass sie einen Namen, eine Seltenheit, ein Spielobjekt, ein Icon haben und eine „Use“-Methode implementieren müssen.
+Der Name spiegelt wider, wie das Item angezeigt wird, aber er wird auch für den Vergleich von Items verwendet. Er besitzt damit die Funktion einer ID.
+Die Seltenheit sorgt dafür, wie wahrscheinlich ein Item im Dungeon erscheint und wird durch eine Farbe gezeigt:
+Grün := Gewöhnlich
+Blau := Ungewöhnlich
+Lila := Selten
+Gelb := Sehr selten
+Das Spielobjekt ist eine Referenz auf ein „Prefab“, welches in der Spielwelt erzeugt und aufgesammelt werden kann.
+Das Icon ist in der Ansicht des Inventars zu sehen und macht es dem Spieler leichter, die Gegenstände sofort zu erkennen.
+Die „Use“-Methode muss von jeder Unterklasse selbst mit Funktionen versehen werden.
+
+#### Equipment:
+Die erste Unterklasse ist das Equipment. Das Equipment erhält, neben den von der Item-Klasse geerbten Werten, noch eine Liste von Floats, die die Erhöhung der Stats angibt und einen Integer-Wert zwischen 0 und 5, dieser gibt an, wo die Ausrüstung angelegt wird. Die „Use“-Methode dieser Klasse ist für das Ausrüsten und Ablegen der Gegenstände verantwortlich und die damit einhergehende Erhöhung oder Reduzierung der Stats.
+Beim Equipment ist die Spitzhacke als besonderes Item noch hervorzuheben, weil sie es ermöglicht, bestimmte Wände innerhalb des Dungeons zu zerstören, um so neue Wege und Räume zu erreichen. Teilweise ist es so, dass die Spitzhacke essentiell zum Fortschritt ist, weil der Raum mit dem Boss-Schlüssel ohne Tür generiert werden kann.
+
+#### Boss-Schlüssel:
+Die zweite Unterklasse ist der Boss-Schlüssel. Dieser erhält keine neuen Werte, aber er implementiert in seiner „Use“-Methode die Logik, um den Boss-Raum zu öffnen und dabei verbraucht zu werden.
+Consumables:
+Die dritte Unterklasse sind die Consumables. Sie repräsentieren alle Items, die der Spieler benutzt, um einen oder mehrere Stats aufzufüllen. Dazu erhalten die Consumables einen Integer, der bestimmt, welcher Stat erhöht wird, und einen Float, der über die Menge entscheidet, die dem Stat hinzugefügt wird. Ähnlich wie beim Boss-Schlüssel wird durch die „Use“-Methode hier das Item verbraucht, aber anstatt eines Raumes zu öffnen, ist hier die Logik zum Erhöhen der Stats zu finden.
+
+#### Glyphs:
+Die vierte und letzte Unterklasse ist die Glyphs-Klasse. Diese Klasse implementiert keine Funktion für die „Use“-Methode und erhält keine neuen Werte. Sie dient lediglich als Daten-Klasse für die Glyphen des Minispiels. So ist es möglich, dass der Spieler die Glyphen in der Spielwelt finden und beim Minispiel zeichnen und damit verlieren kann.
+
 
 ## UI & Navigation
 
