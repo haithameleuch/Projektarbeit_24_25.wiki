@@ -207,7 +207,7 @@ Im MiniGame gibt es ein Canvas, auf dem der Spieler mit der Maus malen kann. Das
 
 ## Items & Inventarsystem
 ### Items:
-Die Items sind Gegenstände, die im Dungeon verteilt werden und dem Spieler bestimmte
+Die Items sind Gegenstände, die im Dungeon verteilt werden und dem Spieler bestimmte Vorteile verschaffen können oder essentiell für den Fortschritt sind.
 #### Allgemeines:
 Alle Item-Typen haben ihre eigene Unterklasse der abstrakten Item-Klasse. Die Item-Klasse ist eine Scriptable-Object-Klasse, das bedeutet, dass Objekte dieser Klasse von überall in dem Spiel erreichbar sind und deshalb als Datenklassen sehr gut geeignet sind. Alle Items haben gemeinsam, dass sie einen Namen, eine Seltenheit, ein Spielobjekt, ein Icon haben und eine „Use“-Methode implementieren müssen.
 Der Name spiegelt wider, wie das Item angezeigt wird, aber er wird auch für den Vergleich von Items verwendet. Er besitzt damit die Funktion einer ID.
