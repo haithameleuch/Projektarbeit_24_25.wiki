@@ -114,7 +114,7 @@ Insgesamt entsteht aus der Voronoi-Geometrie eine nachvollziehbare Levelstruktur
 Wir haben im Rahmen der Entwicklung insgesamt 8 Gegnertypen konzipiert, nämlich Nahkampf-, Fernkampf- und Kombinationsgegner. Diese wurden einerseits mithilfe der ML Agents-Bibliothek und verstärktem Lernen trainiert, wie wir in den folgenden Kapiteln erläutern werden, und andererseits haben wir bereits trainierte Modelle kombiniert, um neue Gegnertypen mit kombinierten Fähigkeiten zu entwickeln.
 
 Die Enemy-Typen sind:
-![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/GhostEnemy.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/GhostEnemys.png?raw=true)
 
 ### Nahkampf-Gegner
 - Bigstalker
