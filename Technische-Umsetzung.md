@@ -19,6 +19,7 @@ Der EventManager stellt C#-Events für Türen und die Zeichenansicht bereit. Kom
 
 ### Gegner-KI
 
+
 Für die Entwicklung der Gegner-KI haben wir hauptsächlich **Unity ML-Agents** in Kombination mit **Reinforcement Learning (RL)** eingesetzt. Unity ML-Agents stellt eine Schnittstelle zwischen der Unity-Spielwelt und externen Python-basierten Trainingsskripten bereit und ermöglicht es, KI-Agenten in einer simulierten Umgebung zu trainieren.
 
 #### Frameworks und Libraries
@@ -41,6 +42,30 @@ Für die Entwicklung der Gegner-KI haben wir hauptsächlich **Unity ML-Agents** 
 - **Nahkampfgegner** wie Bigstalker verfolgen den Spieler flüssig.  
 - **Fernkampfgegner** wie Shooter und Drone nutzen gezielte Projektilangriffe.  
 - **Boss-Gegner** wie Spawnling oder Finder kombinieren trainierte Modelle für komplexe Fähigkeiten wie **Spawning** oder **adaptive Pfadfindung**.
+
+#### Wie haben wir die Gegner trainiert?
+
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/ReinforcementLearningPrefabs.png?raw=true)
+
+Im Grunde haben wir drei verschiedene Fähigkeiten, die je nach Art und Ziel der Fähigkeit mit verschiedenen Parametern konfiguriert werden können.  Die Fähigkeiten lauten:
+* **Pfadfindung:** Der Gegner kann den Spieler ohne Hindernisse finden.  
+* **Hindernisumgehung:** Der Gegner umgeht mehrere Hindernisse, um den Spieler zu erreichen.  
+* ** Shooter:** Der Gegner versucht, den Spieler zu erschießen.  
+Beim Training versucht der Gegner immer, den Spieler zu finden und zu erschießen. 
+Für das Training versucht der Gegner immer, den Spieler zu finden und zu erschießen. Zu Beginn jeder Episode startet der Spieler an einem zufälligen Ort, und der Gegner handelt entsprechend seiner Aufgabe.
+Um das Training effizienter zu gestalten, haben wir ein Prefab erstellt, das sowohl einen Gegner als auch einen Spieler enthält. Durch die Instanziierung mehrerer Prefabs kann ein einzelner Agent gleichzeitig mit vielen verschiedenen Szenarien interagieren. Dadurch kann der Agent die Auswirkungen seiner aktuellen Strategie über mehrere Instanzen hinweg beobachten, was zu effektiverem Feedback, schnellerem Lernen und letztendlich zu einem schnelleren Training führt.
+In der Abbildung oben (als Beispiel zeigen wir Pfadfindung Skill und Bigstalket Gegner) zeigt die linke Seite ein einzelnes Prefab, während die rechte Seite mehrere Prefabs mit Spielern an verschiedenen Orten zeigt. Dank ML-Agents senden alle Prefabs Beobachtungen und Feedback an einen einzigen Agenten, sodass dieser aus mehreren Umgebungen gleichzeitig lernen kann.
+
+Im obigen Bild (das als Beispiele die Fähigkeit Pfadfindung und Bigstalket-Gegner zeigt) ist auf der linken Seite ein einzelnes Prefab zu sehen, während auf der rechten Seite mehrere Prefabs mit Spielern an verschiedenen Orten zu sehen sind. Dank ML-Agents senden alle Prefabs Beobachtungen und Feedback an einen einzigen Agenten, sodass dieser gleichzeitig aus mehreren Umgebungen lernen kann.
+
+#### Ergebnisse
+Als Beispiel zeigen wir hier das Training des Hunter-Enemy-Agenten: Im Folgenden sieht man Cumulative Reward und Policy Loss – die den Verlauf des Reinforcement-Learning-Trainings darstellen. Anfangs schwanken die kumulierten Belohnungen stark (Explorationsphase), ab etwa 100.000 Schritten stieg die Performance und stabilisierte sich nach 200.000 Schritten auf einem Plateau mit Werten zwischen 12 und 14. Der Policy Loss sank dabei von ca. 0,0188 auf 0,0168, was den Übergang in eine konvergente Phase verdeutlicht. Der Verlauf des Policy Loss bestätigt diesen Trend. 
+
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/TrainigReward.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/TrainingPolicy.png?raw=true)
+
+
+Zusammenfassend zeigt das Training, dass der Hunter-Enemy-Agent erfolgreich gelernt hat, eine effektive Strategie zu entwickeln, die eine stabile, aber begrenzte Performance ermöglicht.
 
 ---
 
@@ -98,35 +123,23 @@ Für die MiniGames haben wir neuronale Netzwerke zur Klassifizierung von Spieler
 ### Glyph Drawer – Implementierungsdetails
 
 1. **Glyph-Management (CanvasDraw / RefGlyph):**  
-   - Alle erwarteten Glyphen als Liste von Indizes gespeichert.  
-   - Jede Glyphe in Dictionary mit Namen (z. B. 0 → „air“).  
-   - Spiel zeigt die Glyphe an, die gezeichnet werden soll.  
-   - Nach erfolgreichem Zeichnen wird die Glyphe aus der Liste entfernt.
+Alle erwarteten Glyphen werden als Liste von Indizes gespeichert, wobei jede Glyphe in einem Dictionary mit einem Namen verknüpft ist (z. B. 0 → „air“). Das Spiel zeigt dem Spieler den Namen der Glyphe an, die er zeichnen soll. Nach erfolgreichem Zeichnen wird die Glyphe aus 
 
 2. **KI-Klassifizierung (Classifier):**  
-   - Bild wird auf 28×28 Pixel skaliert, in Graustufen konvertiert und normalisiert.  
-   - Neuronales Netzwerk (Unity Sentis / Tensor) gibt Wahrscheinlichkeiten für alle Glyphen aus.  
-   - Glyphe mit höchster Wahrscheinlichkeit → Vorhersage.
+* Die vom Spieler gezeichnete Glyphe wird auf 28×28 Pixel skaliert, in Graustufen konvertiert und normalisiert. Anschließend verarbeitet die KI das Bild über ein neuronales Netzwerk (Unity Sentis / Tensor), das Wahrscheinlichkeiten für alle möglichen Glyphen ausgibt. Die Glyphe mit der höchsten Wahrscheinlichkeit wird als Vorhersage verwendet.
+* Für das Glyphen-Minispiel wurde ein eigenes Dataset mit acht Klassen erstellt: „air“, „earth“, „energy“, „fire“, „light“, „power“, „time“ und „water“ für jede Klasse minimal 250 maximal 500 Beispiele. Die Bilder wurden in Trainings-, Test- und Evaluationssets aufgeteilt (80 %, 10 %, 10 %). Das Convolutional Neural Network (CNN) zur automatischen Klassifizierung besteht aus mehreren Faltungs- und Pooling-Schichten, gefolgt von voll verbundenen Schichten (siehe Architektur in Abb.). Als Loss-Funktion wurde Cross-Entropy Loss verwendet, und der Optimizer war Adam mit einer Lernrate von 0,001.
 
-3. **Dataset:**  
-   - 8 Klassen: „air“, „earth“, „energy“, „fire“, „light“, „power“, „time“, „water“.  
-   - Pro Klasse: 250–500 Beispiele.  
-   - Aufteilung: 80 % Training, 10 % Test, 10 % Evaluation.  
-   - CNN: Faltungs- und Pooling-Schichten, gefolgt von voll verbundenen Schichten.  
-   - Loss-Funktion: Cross-Entropy Loss, Optimizer: Adam (Lernrate 0,001).  
-   - Modell als ONNX exportiert und in Unity eingebunden.
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/NetworkArchitecture.png?raw=true)
 
-4. **Analyse:**  
-   - Confusion Matrix → zeigt wenige Fehlklassifikationen.  
-   - Trainingsgenauigkeit stabilisiert sich nach einigen Epochen bei fast 100 %.
+* Nach Abschluss des Trainings wurde das Modell als ONNX-Datei exportiert und in Unity eingebunden.
+* Im Folgenden stellen wir Konfusionsmatrix und Trainingsgenauigkeit pro Epoche bereit. Die Konfusionsmatrix zeigt, dass das Modell die meisten Klassen korrekt vorhersagt und nur wenige Fehlklassifikationen aufweist. Das Diagramm zur Trainingsgenauigkeit pro Epoche zeigt, dass diese schnell ansteigt und sich nach einigen Epochen bei fast 100 % stabilisiert. Zusammen zeigen sie, dass CNN effektiv gelernt hat, die acht Glyphenklassen mit hoher Genauigkeit zu klassifizieren.
 
-5. **UI und Spielerfeedback:**  
-   - Aktuelle Glyphe wird im UI angezeigt (z. B. „fire“).  
-   - KI verarbeitet Bild in Echtzeit und zeigt Wahrscheinlichkeiten an.  
-   - Fortschritt der Aufgaben wird angezeigt.  
-   - Nach allen korrekten Glyphen → **Boss-Ram-Schlüssel** wird gespawnt.  
-   - UI-Meldung: „You have the boss key!“  
-   - Keine Glyphen mehr → „No Glyphs!“
+
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/GlyphTraining.png?raw=true)
+
+
+3. **UI und Spielerfeedback:**  
+Die aktuelle Glyphe, die der Spieler zeichnen soll, wird deutlich im UI angezeigt, zum Beispiel „fire“. Während der Spieler die Glyphe auf dem Canvas zeichnet, verarbeitet die KI das Bild in Echtzeit und zeigt Wahrscheinlichkeiten für mögliche Vorhersagen an, sodass der Spieler direkt sehen kann, wie gut seine Zeichnung erkannt wird. Gleichzeitig wird der Fortschritt der Spieleraufgaben angezeigt, sodass er nachvollziehen kann, welche Glyphen bereits korrekt gezeichnet wurden. Sobald alle Glyphen richtig gezeichnet sind, wird ein spezielles Objekt, der Boss-Ram-Schlüssel, in der Nähe des Canvas in der Spielwelt gespawnt. Die UI informiert den Spieler über diesen Erfolg mit einer Nachricht wie „You have the boss key!“. Wenn keine Glyphen mehr zur Verfügung stehen, wird die Meldung „No Glyphs!“ angezeigt, um dem Spieler klarzumachen, dass alle Aufgaben abgeschlossen sind.
 
 
 ## Versionierung & Zusammenarbeit
