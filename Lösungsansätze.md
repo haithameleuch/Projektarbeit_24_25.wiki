@@ -114,6 +114,7 @@ Insgesamt entsteht aus der Voronoi-Geometrie eine nachvollziehbare Levelstruktur
 Wir haben im Rahmen der Entwicklung insgesamt 8 Gegnertypen konzipiert, nämlich Nahkampf-, Fernkampf- und Kombinationsgegner. Diese wurden einerseits mithilfe der ML Agents-Bibliothek und verstärktem Lernen trainiert, wie wir in den folgenden Kapiteln erläutern werden, und andererseits haben wir bereits trainierte Modelle kombiniert, um neue Gegnertypen mit kombinierten Fähigkeiten zu entwickeln.
 
 Die Enemy-Typen sind:
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/GhostEnemy.png?raw=true)
 
 ### Nahkampf-Gegner
 - Bigstalker
@@ -149,16 +150,22 @@ Der „Ghost“ ist ein agiler Nahkampfgegner, der sich unvorhersehbar verhält.
 ### Fernkampf-Gegner
 
 #### Shooter
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/ShooterForward.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/ShooterSide.png?raw=true)
+
 Der „Shooter“ ist ein unbeweglicher und stationärer Gegner, dessen Bewegungsmöglichkeiten durch einen Rigid Body eingeschränkt sind und der den Spieler mit gezielten Projektilangriffen bekämpft. Zu seinen Steuerungsmöglichkeiten gehört die horizontale Drehung, um sich auf den Spieler zu orientieren. Das Netzwerk verwendet den Richtungsvektor zum Spieler, das Leben des Spielers und den Winkel zum Ziel als Eingaben. Die Aktionen umfassen sowohl kontinuierliche Drehbewegungen als auch eine diskrete Schlussaktion.  
 Die Projektilmechanik nutzt Object-Pooling, um die Berechnungseffizienz zu erhöhen und eine Abkühlzeit von 0,5 Sekunden zwischen den Schüssen zu implementieren. Die Genauigkeit der Angriffe wird durch die exakte Ausrichtung des Schusspunkts bestimmt. Das Belohnungssystem ist so konzipiert, dass präzises Zielen und das Besiegen des Spielers positiv verstärkt werden, während ineffiziente Aktionen, wie z. B. Zeitverschwendung, negativ bewertet werden.
 
 #### Drone
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/Drone.png?raw=true)
+
 Eine weitere Variation des Shooters ist die „Drohne“, ein fliegender Gegner, der nach denselben Methoden wie der Shooter operiert, jedoch zusätzlich in der Lage ist, in großer Höhe zu agieren. Die Drohne kann ihre Position im dreidimensionalen Raum kontinuierlich anpassen und den Spieler mit gezielten Projektilangriffen angreifen. 
 
 ---
 
 ### Boss-Gegner
-
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/Spwanling1.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/Spwanling2.png?raw=true)
 #### Spawnlings
 Der Spawnling ist ein beweglicher Nahkampfgegner, der den Spieler aktiv verfolgt und außerdem die Fähigkeit besitzt, kleinere Gegner zu spawnen. In Bezug auf seine Bewegungsfähigkeiten ähnelt er Gegnern wie dem Big Stalker und dem Small Stalker. Eine der besonderen Fähigkeiten des Spawnling ist es, zusätzliche kleine Spawnlinge zu spawnen, um den Spieler zu überwältigen. Außerdem passt er seine Bewegungsgeschwindigkeit dynamisch an die Entfernung zum Spieler an. Sowohl die Spawn-Rate als auch die Art der erzeugten Gegner können mithilfe vordefinierter Prefabs konfiguriert werden. Die Bilder zeigen zwei Arten von Prefabs, die wir miteinander verbunden haben: Drones und Smallstalkers.
 
@@ -189,7 +196,7 @@ Der „Finder“ ist ein Verfolger-Gegner, der den optimalen Pfad zum Spieler be
 
 ---
 
-### Diagramm von Reinforcement Learning
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/ReinforcementLearning/ShooterForward.png?raw=true)
 
 Das gezeigte Diagramm stellt den grundlegenden Kreislauf des Reinforcement Learning (RL) anschaulich dar:
 
@@ -255,17 +262,7 @@ Im MiniGame gibt es ein Canvas, auf dem der Spieler mit der Maus malen kann. Das
 - Glyphen werden auf einem Board dargestellt.
 
 #### Glyphenliste
-
-| Glyph name |
-|------------|
-| Air        |
-| Fire       |
-| Water      |
-| Earth      |
-| Energy     |
-| Time       |
-| Power      |
-| Light      |
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/Glyph.png?raw=true)
 
 - Um zu wissen, wie eine Glyphe aussieht, muss der Spieler die entsprechenden Items im Dungeon finden.  
 - Nach dem Finden der Items kann der Spieler die Glyphen korrekt zeichnen; diese werden im Inventory verfügbar.  
