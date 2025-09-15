@@ -2,25 +2,25 @@
 Da wir einen Dungeon mit unterschiedlich geformten Räumen haben wollten, haben wir uns dafür entschieden, den Dungeon zufällig zu generieren. Das Problem daran war, dass es sehr komplex gewesen wäre, den Dungeon zufällig mit verschieden großen und geformten Räumen zu erstellen, weil die Räume ineinander hätten generiert werden können. Um dieses Problem zu lösen, entschieden wir uns, den Dungeon als Voronoi-Diagramm zufälliger Punkte innerhalb eines Quadrats zu generieren. Die Größe des Quadrats gibt die Dungeon-Größe an und ist wie die Anzahl der Voronoi-Sites konfigurierbar.
 Die Implementierung des Voronoi-Diagramms findet mit Hilfe der Delaunay-Triangulierung statt, da zwischen dem Voronoi-Diagramm und der Triangulierung eine Dualität besteht. Die Delaunay-Triangulierung ist über den Bowyer-Watson-Algorithmus implementiert.
 
-### Geometrie:
+### Geometrie
 Um die Implementation der Algorithmen zu vereinfachen, sind vier Helfer Klassen geschrieben worden. Diese sind:
 Point
 Edge
 Triangle
 Circle
 
-#### Point:
+#### Point
 Die Point Klasse enthält die Koordinaten des Punktes als zwei Floats, eine Methode zum Vergleich zweier Punkte und eine Methode, um die Distanz zwischen zwei Punkten zu berechnen.
 
-#### Edge:
+#### Edge
 Die Edge-Klasse wird benutzt, um eine Kante anhand von zwei Punkten darzustellen. Neben dem Start- und Endpunkt bekommt jede Edge eine eigene ID, die später bei der Erstellung des Graphen und der Platzierung der Türen verwendet wird. Außerdem gibt es auch hier eine Vergleichsmethode, aber auch eine Methode, die prüft, ob zwei Edges sich schneiden.
-Triangle:
+Triangle
 Das Dreieck wird als Liste von drei Punkten erzeugt, enthält aber auch eine Liste der drei Kanten. Außerdem kann bei einem Dreieck geprüft werden, ob ein Punkt oder eine Kante in dem Dreieck ist, sowie ob sich ein Punkt im Umkreis des Dreiecks befindet.
 
-#### Circle:
+#### Circle
 Diese Klasse speichert einen Kreis durch einen Mittelpunkt und einen Radius und ist eine reine Datenklasse.
 
-### Bowyer-Watson:
+### Bowyer-Watson
 Der Bowyer-Watson-Algorithmus generiert die Delaunay-Triangulierung, indem zunächst ein Super Dreieck generiert wird. Dieses Super Dreieck ist groß genug, dass alle anderen Punkte innerhalb dieses Dreiecks liegen. Danach passieren für jeden Punkt nacheinander die folgenden drei Schritte:
 Füge den Punkt hinzu
 Prüfe welche Dreiecke der Triangulierung verletzt wurden (ein Dreieck gilt als verletzt, wenn ein Punkt der nicht zum Dreieck gehört innerhalb des Umkreises liegt)
@@ -28,7 +28,7 @@ Entferne die verletzten Dreiecke und füge neue hinzu, die eine gültige Triangu
 Sind alle Punkte hinzugefügt worden, werden alle Dreiecke, die einen Punkt des Super Dreiecks beinhalten, entfernt. Dadurch erhalten wir am Ende eine Liste von Dreiecken, die eine Delaunay-Triangulierung ergeben.
 
 
-### Voronoi-Diagramm:
+### Voronoi-Diagramm
 Um aus der Liste von Dreiecken ein Voronoi-Diagramm zu erstellen, müssen die Umkreismittelpunkte der benachbarten Dreiecke verbunden werden. Falls ein Dreieck keine drei Nachbarn hat (also am Rand der Triangulierung liegt), werden die Mittelsenkrechten jeder Seite ohne Nachbarn gebildet und gehen bis in die Unendlichkeit. Da unser Dungeon aber innerhalb einer Begrenzung liegt, müssen diese Kanten nur bis an die Dungeon Grenze verlängert werden und nicht bis in die Unendlichkeit. Allerdings war es nicht sehr einfach herauszufinden, welche Dreiecke Nachbarn sind, weshalb wir den Algorithmus angepasst haben (mehr zu den Problemen im Kapitel Probleme & Lösungen).
 Wir haben den Algorithmus wie folgt angepasst:
 Bilde die Mittelsenkrechten für jede Seite in jedem Dreieck
@@ -37,8 +37,75 @@ Verbinde die beiden Mittelsenkrechten zu einer längeren Kante
 Verlängere alle Mittelsenkrechten, die nicht mit einer anderen verbunden wurden, bis zum Rand des Dungeons
 Am Ende haben wir eine Liste von Edges, aus denen wir den Dungeon zusammenbauen.
 
-### Dungeon in die Welt setzen:
+### Dungeon in die Welt setzen
 Die Liste der edges ist bisher nur ein Code-Objekt und noch nichts in der Spielwelt sichtbares. Um den Dungeon nun bespielbar zu machen, haben wir eine Methode geschrieben, die entlang einer Edge Mauern platziert. Diese Methode berechnet als erstes die Länge der Kante, daraus wird berechnet, wie das Mauer Bauteil (“Prefab”) skaliert werden muss und wie viele Mauern benötigt werden. Denn wir setzen nicht eine lange Mauer, sondern mehrere Segmente, um die Platzierung der Türen und zerstörbaren Wände zu vereinfachen. Diese Methode rufen wir für jede Edge in unserem Voronoi-Diagramm auf. Zusätzlich wird an jedem Start- und Endpunkt eine Säule generiert, damit der Schnittpunkt der verschiedenen Mauern überdeckt wird.
+
+### Dungeon-Graph
+Die Voronoi-Schritte liefern die Geometrie der Räume, also Mittelpunkte und Kanten. Damit daraus ein spielbares Level mit Regeln und Zuständen wird, legen wir einen Dungeon-Graphen an. Jeder Raum wird als Knoten mit stabiler ID und Mittelpunkt gespeichert. Zwei Knoten gelten als Nachbarn, wenn ihre Zellen im Voronoi-Diagramm eine gemeinsame Kante besitzen. Diese Kante erhält eine eindeutige Edge-ID. Über diese IDs finden wir später die zugehörigen Tür- oder Wandobjekte in der Szene wieder und können sie gezielt ansteuern.
+
+Zu jedem Raum halten wir zusätzliche Daten fest. Der Typ beschreibt die Rolle im Spielablauf. Der Besuchsstatus erlaubt es, Fortschritt auf der Karte zu markieren und Wiederholungen zu vermeiden. Der Innenradius ist der Radius des größten anpassenden Kreises im Raum. Er dient als sicherer Platzierungsbereich für Gegner, Items, Minispiele und Hindernisse. Für schnelle Zugriffe führen wir Lookup-Tabellen von ID zu Raum, von Mittelpunkt zu Raum und von Kanten-ID zu Tür-Objekt. Die Nachbarschaften leiten wir aus der Delaunay-Triangulierung ab, da dort stabile Nachbarbeziehungen entstehen.
+
+Vor dem Einsatz im Spiel filtern wir sehr kurze Voronoi-Kanten heraus. Auf solchen Mini-Kanten könnten Türen nur als enge Spalten entstehen, was zu Blockaden, Clipping oder unklaren Situationen führen würde. Durch das Filtern bleiben die Durchgänge breit genug, die Ausrichtung sauber und die Lesbarkeit hoch. Für Wegberechnungen verwenden wir eine Breitensuche. Auf Wunsch schließen wir den Bossraum aus, damit Pfade zu frühen Zielen nicht durch den Bassbereich führen. Diese Wahl verhindert Sackgassen und hält den Spielfluss klar.
+
+### Raumtypen und Spielfortschritt
+Nach dem Aufbau des Graphen weisen wir den Räumen Rollen zu. Der Startraum wird zufällig aus allen Räumen gewählt und dient als Spawnpunkt. Der Bossraum ist der Raum, der vom Start am weitesten entfernt liegt. Diese Wahl sorgt dafür, dass der Boss nicht direkt neben dem Start liegt und der Spieler erst einige Entscheidungen trifft, bevor er der Arena begegnet. Ein konfigurierter Anteil der übrigen Räume wird zu Itemräumen, Gegneräumen und Minigameräumen. Der Rest bleibt normale Räume, die nur als Verbindungen dienen.
+
+Damit Fortschritt zuverlässig möglich bleibt, bestimmen wir einen kürzesten Pfad vom Start zu einem Itemraum. Wenn möglich, vermeiden wir dabei den Bossraum. Die Kanten dieses Pfads markieren wir als Pflichtkandidaten für Türen. Damit stellen wir sicher, dass der Spieler mindestens eine klare Route zu einer frühen Belohnung wie der Spitzhacke hat. So ist garantiert, dass der Spieler die nötige Ausrüstung erhält und das Level nicht in sich geschlossen bleibt.
+
+### Türen
+Wände entstehen segmentiert entlang der Voronoi-Kanten. Nur das mittlere Segment einer ausreichend langen Kante ist als Tür geeignet. Diese Regel verhindert, dass Türen zu nah an Ecken sitzen oder schräg geschnitten werden. Ob an einem Kandidaten eine Tür erscheint, bestimmen drei Bedingungen. Liegt die Kante an der Grenze zum Bossraum, wird dort eine Bosstür platziert. Liegt die Kante auf dem garantierten Pfad vom Start zu einem Itemraum, entsteht dort sicher eine Tür. Auf allen anderen Kandidaten entscheidet eine Grundwahrscheinlichkeit. So bleibt die Struktur nachvollziehbar und gleichzeitig abwechslungsreich.
+
+Boss Türen erhalten eine besondere Behandlung. Wir richten das Eingangsobjekt zum Bossraum aus und korrigieren die Orientierung, falls nötig. Eine Nebelwand wird aktiviert und das sichtbare Türpanel schmaler eingestellt, damit die Passage erkennbar, aber gesperrt ist. Jede Tür registrieren wir unter ihrer Kanten-ID im Graphen. Ein Skript hört auf Ereignisse des Event-Managers und schaltet beim Öffnen den Collider ab und blendet das Tür-Objekt aus. Beim Schließen passiert das Gegenteil. Für Bosstüren gibt es eigene Ereignisse, damit sie unabhängig von normalen Türen geöffnet und geschlossen werden können. Diese Entkopplung verhindert, dass ein Raumkampf versehentlich eine Bosstür beeinflusst.
+
+### Zerstörbare Wände
+Wenn an einem Kandidaten keine Tür entsteht und keine Bosstür nötig ist, setzen wir dort häufig eine zerstörbare Wand. Diese Elemente sind Abkürzungen oder Geheimwege. Jede Wand besitzt wenige Lebenspunkte und lässt sich nur mit der Spitzhacke abbauen. Beim Treffer zeigen Textanzeigen kurz die aktuelle Punktzahl in einer passenden Farbe. Jede Wand erhält einen festen Index, über den Aktivzustand und Lebenspunkte gespeichert werden. Bei null Lebenspunkten wird das Objekt deaktiviert und bleibt auch nach einem Laden zerstört. Die Interaktion prüft, ob die Spitzhacke in der rechten Hand ausgerüstet ist, blendet bei Bedarf kurze Hinweise ein und sperrt während des Schwungs Bewegung und Schießen, damit die Rückmeldung eindeutig bleibt.
+
+### Platzierung
+Für alle Platzierungen nutzen wir den Innenradius des Raums als Sicherheitszone. Dadurch stehen Objekte nicht an Kanten, schneiden nicht in Türen und bleiben gut erreichbar. Die Verteilung erfolgt kreisförmig um den Mittelpunkt. Wir verwenden einen festen Abstand vom Zentrum, der sich an einem Anteil des Innenradius orientiert und zusätzlich gedeckelt ist. So entstehen gleichmäßige Muster, die in kleinen wie in großen Räumen funktionieren.
+
+In Itemräumen erscheinen zwischen einer und vier Belohnungen. Ein Verteiler wählt die Gegenstände nach hinterlegter Seltenheit. Muss-Gegenstände wie Glyphen oder die Spitzhacke werden vorgezogen. Reicht die geplante Zahl an Slots nicht aus, erhöhen wir die Zuweisung über die Räume, bis alle Pflichtgegenstände im Level liegen. Jedes Item bekommt einen globalen Index, damit der Einsammelstatus zuverlässig gespeichert und wiederhergestellt werden kann. Auren und Effekte können sich an der Seltenheit orientieren und werden deterministisch gesetzt.
+
+Gegner entstehen in Gegneräumen in Abhängigkeit von der Raumgröße. Sie werden kreisförmig um den Mittelpunkt platziert und bleiben zunächst inaktiv. Beim Betreten des Raums werden sie aktiviert und die Türen schließen. Jeder Tod reduziert einen Zähler. Spawnt ein Gegner Helfer, erhöht sich der Zähler wieder. Sobald der Zähler null erreicht, öffnen sich die Türen automatisch. Werte und Lebenspunkte werden pro Ebene skaliert, damit der Schwierigkeitsgrad mit dem Fortschritt wächst.
+
+Im Bossraum platzieren wir zunächst Hindernisse innerhalb des Innenradius. Diese Objekte strukturieren den Raum, bieten Deckung und verhindern, dass Kämpfe im leeren Feld stattfinden. Der Boss steht je nach Konfiguration zentral oder verteilt sich bei mehreren Entitäten auf einen inneren Bereich. Beim Betreten schließen die Bosstüren. Nach dem letzten Treffer öffnen sie wieder. Flags für Bosssieg und geöffnete Bosstüren werden gesetzt und ein Ausgang erscheint an einer festen Position im Raum. Ist der Boss im Speicherstand bereits besiegt, wird beim Laden sofort der Ausgang erzeugt und die Türen bleiben offen. So bleibt die Ebene konsistent und der Spieler kommt ohne erneuten Kampf weiter.
+
+In Minispielräumen erscheint ein Minispiel-Prefab am Raumzentrum. Die Auswahl ist über den Seed reproduzierbar. Die Drehung ist zufällig, die Höhe fest, damit die Interaktionszonen zuverlässig erreichbar sind. Hinweise erscheinen in der Nähe und verschwinden wieder, wenn der Spieler den Bereich verlässt.
+
+### GameManager
+Der GameManager liest den Seed und erzeugt daraus die Voronoi-Struktur. Anschließend baut er den Dungeon-Graphen, weist die Raumtypen zu, spawnt den Spieler und stellt den Speicherzustand wieder her. Dazu gehören besuchte Räume, die aktuelle Raum-ID, Türzustände im Bossbereich, aktive und zerstörte Wände, einsammelbare Items sowie die Ausrichtung von Spieler und Kamera.
+
+Während des Spiels ermittelt der Manager den aktuellen Raum über die Distanz zum Mittelpunkt. Wechselt der Spieler in einen Nachbarraum, löst der Manager die passende Logik aus. In Gegneräumen werden Gegner aktiviert und die Türen geschlossen. Im Bossraum wird der Boss aktiviert und die Bosstüren schließen. In Minigameräumen stehen die Interaktionen sofort bereit.
+
+Türen reagieren auf ereignisgesteuerte Aufrufe, wobei normale Türen und Boss Türen getrennt behandelt werden. Spawner für Items, Gegner, Boss und Minigames werden in einer festen Reihenfolge initialisiert. Dadurch funktioniert das Fortsetzen nach einem Laden ohne Nebeneffekte und ohne fehlende Referenzen.
+
+### Speichern und Seed
+Der gleiche Seed erzeugt die gleiche Punkteverteilung und damit die gleiche Voronoi-Struktur. Raum-IDs und Kanten-IDs bleiben stabil und bilden die Grundlage für die Speicherung. Besuchsstatus, aktuelle Raum-ID, Bosszustände, zerstörbare Wände mit Lebenspunkten, Itemaktivität sowie Position und Blickrichtung des Spielers werden gesichert und beim Laden wiederhergestellt.
+
+Dekorationen wie Gras, Bäume und Felsen nutzen vom Hauptseed abgeleitete Salts. So sind sie reproduzierbar, ohne andere Kategorien zu beeinflussen. Materialien, Licht und Skybox werden ebenfalls deterministisch gewählt, damit ein Durchlauf konsistent bleibt.
+
+### Implementierungsdetails
+Voronoi und Delaunay ergänzen sich. Die Delaunay-Dreiecke liefern stabile Nachbarschaften, die Voronoi-Kanten definieren klare Raumgrenzen. Eine Türplatzierung in der Mitte eines Wandsegments sorgt für gleichmäßige Durchgänge und vermeidet doppelte Öffnungen an Knotenpunkten. Eine Mindestlänge für Tür Kandidaten verhindert zu enge Öffnungen, die sonst zu Kollisionen führen könnten.
+
+Der garantierte Pfad vom Start zu einem Itemraum stellt sicher, dass frühe Ziele erreichbar sind. Zerstörbare Wände verändern Wege nur optional und bleiben durch den Speicherstand konsistent. Die Ereignissteuerung der Türen reduziert die Logik an den Objekten selbst auf das Umschalten von Collider und Sichtbarkeit.
+
+Insgesamt bleibt die Umsetzung effizient und sorgt für eine nachvollziehbare, stabile Struktur des Dungeon-Graphs.
+
+### Debug
+Für Entwicklung und Tests können wir Zufallspunkte, Delaunay-Dreiecke, Voronoi-Kanten, Mittelsenkrechten, Zellzentren und den ermittelten Itempfad sichtbar machen. Kanten-IDs werden im Raum angezeigt, Türen tragen ihre Kanten-ID, und reine Wände sind entsprechend markiert. Für den Bossraum gibt es eine Ausgabe der Nachbarn und der verwendeten Türkanten.
+
+Zur Visualisierung nutzen wir Gizmos, um Platzierungen und Logik direkt im Editor überprüfen zu können. So lässt sich leicht kontrollieren, ob die Generierung korrekt arbeitet und ob der Voronoi-Generator erwartungsgemäß funktioniert. Diese Ansichten helfen, Platzierung und Türlogik zu prüfen und Randfälle schnell zu erkennen.
+
+### Karte
+Die Karte greift direkt auf den Dungeon-Graphen zu. Räume werden als Knoten mit ihrem jeweiligen Typ dargestellt, Verbindungen erscheinen als Linien. Besuchte Räume sind von unbesuchten zu unterscheiden, und der aktuelle Raum ist deutlich erkennbar. Die Blickrichtung des Spielers kann als Pfeil markiert werden.
+
+Geöffnete Boss Türen werden als Zustand geführt. Da die Karte als Einblendung über dem laufenden Spiel liegt, bleibt die Welt aktiv und die Orientierung für den Spieler trotzdem klar.
+
+### Tuning und Validierung
+Dungeongröße und Anzahl der Voronoi-Punkte wachsen mit der Ebene. Mindestlänge für Türkandidaten, Grundwahrscheinlichkeit für optionale Türen, Sicherheitsabstände für Platzierungen sowie Mengen für Items, Gegner, Hindernisse und Deko sind konfigurierbar. Farben, Licht und Skybox werden aus dem Seed abgeleitet. Für Deko verwenden wir vom Hauptseed abgeleitete Salts, damit die Kategorien unabhängig voneinander reproduzierbar bleiben. Werte von Gegnern und Bossen werden pro Ebene skaliert, sodass der Schwierigkeitsgrad nachvollziehbar anzieht.
+
+Die Validierung erfolgt zurzeit manuell und laufzeitnah. Dafür gibt es umfangreiche Sichtbarkeiten im Editor. Punkte, Delaunay-Dreiecke, Voronoi-Kanten, Mittelsenkrechten, Zellzentren und der berechnete Pfad vom Start zu einem Itemraum können eingeblendet werden. Türen tragen ihre Kanten-ID, reine Wände sind klar markiert. Für den Bossraum gibt es eine Ausgabe mit Nachbarn und verwendeten Türkanten. Mit festen Seeds lassen sich Konstellationen exakt nachstellen. So prüfen wir, ob der garantierte Pfad vom Start zu einem Itemraum tatsächlich begehbar ist, ob Türen nach Kämpfen und nach dem Laden korrekt öffnen und schließen, ob Besuchsstatus, aktuelle Raum-ID, zerstörbare Wände samt Lebenspunkten und Itemaktivität im Speicherstand stabil sind und ob der Wechsel der Räume zuverlässig erkannt wird. Zusätzlich testen wir bewusst dünne Zellen und sehr kurze Kanten, damit keine unbrauchbaren Durchgänge entstehen, sowie Gegner mit Helfern, damit der Türzähler erst bei null wirklich öffnet. Für den Bossraum prüfen wir Ausrichtung des Eingangs, Schließen beim Betreten, Öffnen nach dem Sieg und das Erscheinen des Levelausgangs.
+
+Insgesamt entsteht aus der Voronoi-Geometrie eine nachvollziehbare Levelstruktur. Der Dungeon-Graph verknüpft Räume, Türen und Wände mit klaren Regeln, der Innenradius hält Platzierungen sauber, und der GameManager verbindet Generierung, Spawner, Ereignisse und Speicherung zu einem konsistenten Ablauf, der sich reproduzieren lässt und trotzdem bei jedem Durchlauf frisch wirkt.
 
 ## Gegner-KI und Kampfmechaniken
 
