@@ -8,7 +8,7 @@ Laden lädt einen vorhandenen Spielstand und wechselt in die Dungeon-Szene. Dabe
 
 Beenden beendet das Spiel direkt aus dem Startbildschirm.
 
-![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/StartScreen.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/development/Projektarbeit/Images/StartScreen.png?raw=true)
 
 ## Steuerung
 
