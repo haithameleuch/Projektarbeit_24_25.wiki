@@ -95,7 +95,7 @@ Für Entwicklung und Tests können wir Zufallspunkte, Delaunay-Dreiecke, Voronoi
 
 Zur Visualisierung nutzen wir Gizmos, um Platzierungen und Logik direkt im Editor überprüfen zu können. So lässt sich leicht kontrollieren, ob die Generierung korrekt arbeitet und ob der Voronoi-Generator erwartungsgemäß funktioniert. Diese Ansichten helfen, Platzierung und Türlogik zu prüfen und Randfälle schnell zu erkennen.
 
-![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/GizmoDebug.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/GizmoDebug.png?raw=true)
 
 ### Karte
 Die Karte greift direkt auf den Dungeon-Graphen zu. Räume werden als Knoten mit ihrem jeweiligen Typ dargestellt, Verbindungen erscheinen als Linien. Besuchte Räume sind von unbesuchten zu unterscheiden, und der aktuelle Raum ist deutlich erkennbar. Die Blickrichtung des Spielers kann als Pfeil markiert werden.
@@ -318,6 +318,6 @@ Das Saving-System basiert auf einer zentralen Datenstruktur namens SaveData, die
 
 Die Ablage erfolgt als JSON in einer Datei namens save.json im persistenten Datenordner der Engine. Der SaveSystemManager lädt diese Datei beim Start, deserialisiert sie mit JsonUtility und stellt das SaveData-Objekt global zur Verfügung. Existiert noch kein Spielstand, wird ein neuer Datensatz angelegt. Der GameManagerVoronoi liest zuerst den Seed, erzeugt damit den Dungeon und überträgt die gespeicherten Besuchsmarken auf die Räume. Passt die Länge der Besuchsliste nicht zur neuen Dungeon-Größe, wird die Liste neu initialisiert und der Startraum als besucht gesetzt. Beim Raumwechsel schreibt der Manager die neue Raumkennung und die Besuchsmarke zurück. Wird die Boss-Tür mit dem Schlüssel geöffnet, setzt der Manager das entsprechende Flag und nach dem Sieg das Flag für den abgeschlossenen Bosskampf, sodass beim nächsten Laden die Boss-Türen sofort wieder öffnen und der Level-Exit erscheint. Zerstörbare Wände und Items lesen beim Erzeugen ihren Index, prüfen ihren gespeicherten Zustand und aktualisieren beim Treffer oder beim Einsammeln die Einträge. Für einen neuen Durchlauf erzeugt StartNewRun einen frischen Spielstand mit Startwerten. Beim Wechsel auf die nächste Ebene erhöht AdvanceLevel die Ebenenzahl, setzt einen neuen Seed und leert alle pro Ebene relevanten Felder wie besuchte Räume, Zustände der zerstörbaren Wände, Item-Aktivität und Minispiel-Flags, während Inventar und Ausrüstung erhalten bleiben. Zugriffe auf Listen sind gegen ungültige Indizes abgesichert und erweitern die Strukturen bei Bedarf, damit neue Einträge sicher gespeichert werden.
 
-![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/UMLSavingSystem.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/UMLSavingSystem.png?raw=true)
 
 ## Alternativen und Entscheidungen
