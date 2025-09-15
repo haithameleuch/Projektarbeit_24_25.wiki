@@ -129,13 +129,13 @@ Alle erwarteten Glyphen werden als Liste von Indizes gespeichert, wobei jede Gly
 * Die vom Spieler gezeichnete Glyphe wird auf 28×28 Pixel skaliert, in Graustufen konvertiert und normalisiert. Anschließend verarbeitet die KI das Bild über ein neuronales Netzwerk (Unity Sentis / Tensor), das Wahrscheinlichkeiten für alle möglichen Glyphen ausgibt. Die Glyphe mit der höchsten Wahrscheinlichkeit wird als Vorhersage verwendet.
 * Für das Glyphen-Minispiel wurde ein eigenes Dataset mit acht Klassen erstellt: „air“, „earth“, „energy“, „fire“, „light“, „power“, „time“ und „water“ für jede Klasse minimal 250 maximal 500 Beispiele. Die Bilder wurden in Trainings-, Test- und Evaluationssets aufgeteilt (80 %, 10 %, 10 %). Das Convolutional Neural Network (CNN) zur automatischen Klassifizierung besteht aus mehreren Faltungs- und Pooling-Schichten, gefolgt von voll verbundenen Schichten (siehe Architektur in Abb.). Als Loss-Funktion wurde Cross-Entropy Loss verwendet, und der Optimizer war Adam mit einer Lernrate von 0,001.
 
-![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/NetworkArchitecture.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/NetworkArchitecture.png?raw=true)
 
 * Nach Abschluss des Trainings wurde das Modell als ONNX-Datei exportiert und in Unity eingebunden.
 * Im Folgenden stellen wir Konfusionsmatrix und Trainingsgenauigkeit pro Epoche bereit. Die Konfusionsmatrix zeigt, dass das Modell die meisten Klassen korrekt vorhersagt und nur wenige Fehlklassifikationen aufweist. Das Diagramm zur Trainingsgenauigkeit pro Epoche zeigt, dass diese schnell ansteigt und sich nach einigen Epochen bei fast 100 % stabilisiert. Zusammen zeigen sie, dass CNN effektiv gelernt hat, die acht Glyphenklassen mit hoher Genauigkeit zu klassifizieren.
 
 
-![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/GlyphTraining.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/GlyphTraining.png?raw=true)
 
 
 3. **UI und Spielerfeedback:**  
