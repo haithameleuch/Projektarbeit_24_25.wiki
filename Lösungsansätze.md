@@ -95,6 +95,8 @@ Für Entwicklung und Tests können wir Zufallspunkte, Delaunay-Dreiecke, Voronoi
 
 Zur Visualisierung nutzen wir Gizmos, um Platzierungen und Logik direkt im Editor überprüfen zu können. So lässt sich leicht kontrollieren, ob die Generierung korrekt arbeitet und ob der Voronoi-Generator erwartungsgemäß funktioniert. Diese Ansichten helfen, Platzierung und Türlogik zu prüfen und Randfälle schnell zu erkennen.
 
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/GizmoDebug.png?raw=true)
+
 ### Karte
 Die Karte greift direkt auf den Dungeon-Graphen zu. Räume werden als Knoten mit ihrem jeweiligen Typ dargestellt, Verbindungen erscheinen als Linien. Besuchte Räume sind von unbesuchten zu unterscheiden, und der aktuelle Raum ist deutlich erkennbar. Die Blickrichtung des Spielers kann als Pfeil markiert werden.
 
