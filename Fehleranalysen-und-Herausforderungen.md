@@ -27,6 +27,4 @@ Gegen Ende haben wir die Ordnerstruktur aufgeräumt und dabei Ordner und Skripte
 
 ## Gameplay-Design-Herausforderungen
 
-## Lösungsstrategien
-
 ## Was wir daraus gelernt haben
