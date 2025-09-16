@@ -33,7 +33,7 @@ Beenden beendet das Spiel direkt aus dem Startbildschirm.
 
 Das Inventar lässt sich mit der Taste “I” öffnen und schließen, dabei wird die Zeit im Spiel angehalten, sodass keine Interaktion in der Spielwelt möglich ist, sondern nur im Inventar. Der Mauszeiger wird sichtbar und kann frei bewegt werden. Beim Schließen wird der Mauszeiger wieder gesperrt und das Spiel läuft weiter. Bei geöffneten Inventar zeigt sich folgendes Bild
 
-![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/Inventory.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/development/Projektarbeit/Images/Inventory.png?raw=true)
 
 In dieser Ansicht ist es möglich, durch Linksklick einen der Slots zu markieren und dann mit “E” ein Item zu benutzen oder mit “O” ein Item aus dem Inventar zu entfernen, falls ein Item vorhanden ist. Das Verwenden der Items wird so durchgeführt, dass das Inventar die “Use”-Methode des ausgewählten Items aufruft. Das Entfernen der Items löscht ein Item aus dem Item Slot, sollte der Slot danach leer sein, wird er zurück auf “NULL” gesetzt. 
 
@@ -41,38 +41,38 @@ In dieser Ansicht ist es möglich, durch Linksklick einen der Slots zu markieren
 
 Die Karte wird mit M ein- und ausgeschaltet. Sie zeigt den Dungeon als Graph aus kleinen Quadraten, nicht als Innenraumansicht. Jedes Quadrat steht für einen Raum. Besuchte Räume sind klar dargestellt und tragen eine Beschriftung mit ihrem Typ, zum Beispiel Start, Normal, Item, MiniGame oder Boss. Unbesuchte Räume sind ausgegraut. Linien zwischen Quadraten zeigen die möglichen Verbindungen zu Nachbarräumen. Das aktuell belegte Quadrat enthält einen Pfeil, der die Blickrichtung des Spielers anzeigt. Das Spiel läuft während der Kartenansicht weiter. Im Pause-Menü und bei Game Over ist die Karte nicht verfügbar.
 
-![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/Map.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/development/Projektarbeit/Images/Map.png?raw=true)
 
 ### **Pause-Menü**
 
 Das Pause-Menü wird mit P geöffnet und geschlossen. Beim Öffnen pausiert das Spiel und der Mauszeiger wird sichtbar. Aus dem Pause-Menü heraus kann gespeichert, ein vorhandener Spielstand geladen oder das Spiel beendet werden. Während aktiver Kämpfe ist das Pause-Menü gesperrt und wird automatisch geschlossen, bis der Kampf vorbei ist. Die Karte ist im Pause Menü oder im Game Over Menü nicht verfügbar. Beim Verlassen des Menüs wird der Mauszeiger wieder gesperrt und das Spiel fortgesetzt.
 
-![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/PauseMenuScreen.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/development/Projektarbeit/Images/PauseMenuScreen.png?raw=true)
 
 ### **Game Over Menü**
 
 Die Game Over Ansicht erscheint, wenn die Gesundheit auf null fällt. Er zeigt die erreichte Ebene und bietet drei Optionen: Neues Spiel, Laden und Beenden. Neues Spiel startet eine frische Runde mit neuem Seed und Standardwerten. Laden stellt den letzten Spielstand her. Beenden schließt die Anwendung. In der Game Over Ansicht ist die Figur gesperrt. Die Zeit steht still. Der Mauszeiger ist sichtbar. Karte, Inventar und Pause-Menü sind deaktiviert.
 
-![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/GameOverScreen.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/development/Projektarbeit/Images/GameOverScreen.png?raw=true)
 
 ### **Minispiel Ansicht**
 
 In der Nähe eines Zeichenbereichs für Ziffern oder Glyphen wechselst du mit G in die Zeichenansicht. Dabei wird eine separate Kameraansicht aktiviert, die sich ausschließlich auf die Zeichenfläche konzentriert und kurze Anleitungen einblendet. Du zeichnest mit gedrückter linker Maustaste, mit C leerst du die Fläche. Mit der rechten Maustaste lässt du die aktuelle Zeichnung auswerten. Das System zeigt die Vorhersage an und vergleicht sie mit der erwarteten Eingabe. Mit Tab kehrst du jederzeit in die First-Person-Ansicht zurück. Während der Zeichenansicht ist die Spielerbewegung deaktiviert, damit der Fokus vollständig auf dem Zeichnen liegt. Beim Betreten erscheinen die Hinweise automatisch, beim Verlassen des Interaktionsbereichs blenden sie sich wieder aus, wie in den beiden Abbildungen direkt darunter zu sehen ist.
 
-![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/GlyphMiniGame.png?raw=true)
-![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/DigitMiniGame.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/development/Projektarbeit/Images/GlyphMiniGame.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/development/Projektarbeit/Images/DigitMiniGame.png?raw=true)
 
 ### **Kampf und Schießen**
 
 Geschossen wird mit der Leertaste. Das Projektil folgt der aktuellen Blickrichtung des Spielers. Trifft ein Projektil auf ein Hindernis oder endet seine Flugzeit, verschwindet es automatisch. Die Projektile werden aus einem Objektpool entnommen und am Schusspunkt unmittelbar aktiviert. Dadurch bleiben die Schüsse flüssig und performant, auch bei schneller Abfolge.
 
-![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/BattleScene.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/development/Projektarbeit/Images/BattleScene.png?raw=true)
 
 ### **Spitzhacke**
 
 An brüchigen Wänden erscheint eine Einblendung, wenn die Spitzhacke im rechten Hand Slot ausgerüstet ist. Der Schlag wird mit der rechten Maustaste ausgelöst. Mehrere Schläge reduzieren die Haltbarkeit der Wand, bis sie verschwindet und der Durchgang frei wird. Ein kurzer Hinweistext begleitet den Ablauf und blendet sich nach kurzer Zeit wieder aus.
 
-![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/comments/Projektarbeit/Images/Pickaxe.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/development/Projektarbeit/Images/Pickaxe.png?raw=true)
 
 ## Interaktionen
 
