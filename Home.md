@@ -3,7 +3,7 @@
 In dieser Wiki findet ihr alle Inhalte zum Projektbericht sowie die Dokumentation für den Code.
 Den Projektbericht selbst findet ihr in der Sidebar auf der rechten Seite. Er enthält eine Übersicht über unser Spielprinzip, den Projektverlauf, die Umsetzung sowie die eingesetzten Technologien.
 
-Die Dokumentation zu unserem Code findet ihr [hier](https://example.com/dokumentation)
+Die Dokumentation zu unserem Code findet ihr [hier](https://haithameleuch.github.io/Projektarbeit_24_25/)
 
 Unsere Präsentation zur Projektarbeit findet ihr [hier](https://example.com/praesentation)
 
