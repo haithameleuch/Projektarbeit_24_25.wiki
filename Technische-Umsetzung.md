@@ -1,6 +1,23 @@
 ## Game Engine & Tools
 Wir haben das Projekt mit der Game Engine Unity 6 und in C# umgesetzt. Für die Kameraführung kommt Cinemachine zum Einsatz, damit sich Perspektivwechsel und Zielverfolgung ohne eigenen Kameracode sauber steuern lassen. Die Gegner und Minispiele nutzen trainierte ML-Agents Modelle, die als ONNX in Unity geladen und zur Laufzeit ausgeführt werden. Die Inhalte stammen aus eigenen Assets und kuratierten Asset-Paketen, die wir nach Kategorien wie Dungeon, Gegner und Items organisiert haben.
 
+## Shader & Materialeffekte
+In Unity lassen sich Shader entweder mit dem visuellen Shader Graph erstellen oder direkt in HLSL programmieren. Wir nutzen beide Wege. Shader Graph setzen wir dort ein, wo schnelle Iteration und Parametrisierung wichtig sind. Eigene HLSL-Shader verwenden wir für Effekte mit genauer Kontrolle über Vertexbewegung und Blending.
+
+Für den Boden existieren zwei Varianten. Die erste Variante bleibt geometrisch ruhig und entsteht im Shader Graph mit dem Voronoi-Node. Aus derselben Graph-Struktur haben wir mehrere Farbschemata abgeleitet, zum Beispiel eine rötliche „Lava“-Fläche, eine „Wasser“-Fläche, eine grünliche Fläche sowie zusätzlich eine neutrale Steinvariante. Technisch ist es eine gemeinsame Shader-Variante mit unterschiedlichen Materialfarben, sodass vier Bodenlooks ohne zusätzliche Meshes verfügbar sind. Die zweite Variante nutzt Vertex Displacement in HLSL. Zwei zeitabhängige Kosinuswellen verschieben die y-Position der Vertices und formen eine weiche Wellenstruktur. Die Fragmentstufe mischt zwei Grundfarben abhängig von der Wellenhöhe und kann optional ein feines UV-Gitter überlagern. Amplitude, Geschwindigkeit, Tiling und Farbwerte sind Materialparameter.
+
+Das Ausgangsobjekt für den Wechsel in die nächste Ebene verwendet einen Shader-Graph mit Emissionsmaske. Eine getaktete Zeitfunktion verschiebt die Maske über die UVs und mischt zwei Farben in den Emissionskanal. So entstehen klare Leuchtstreifen, die den Ausgang deutlich markieren, ohne zusätzliche Geometrie.
+
+Die brüchige Wand erhält einen Twirl-Graph. Dieser dreht die UVs um ein Zentrum und moduliert die Drehstärke mit Simple Noise. Stärke, Geschwindigkeit und Rauschanteil sind einstellbar. Das Material wirkt damit leicht verdreht und macht die Instabilität der Wand sichtbar.
+
+Items bekommen einen Aura-Shader. Er rendert additiv ohne Tiefenschreiben, kombiniert einen vertikalen Farbverlauf mit einer zeitabhängigen Welle in den UVs und erzeugt so ein weiches, pulsierendes Leuchten, das Beute zuverlässig hervorhebt.
+
+An den Bosstüren liegt eine Nebelwand. Dafür nutzen wir einen Nebel-Shader mit zwei unterschiedlich skalierten und verschobenen Rauschlayern, die vertikal scrollen. Eine doppelte Pulsfunktion steuert die Emission zwischen einem minimalen und einem maximalen Wert. Der Pass rendert transparent mit Alpha-Blending und ohne Z-Write, dadurch legt sich der Nebel sauber vor die Tür und bleibt halb durchsichtig.
+
+Mehrere Materialeigenschaften werden zur Laufzeit per Skript gesetzt. Der Seed wählt zum Beispiel eine der vier Bodenfarbvarianten aus und kann Intensität, Tiling oder Geschwindigkeit der Effekte deterministisch vorgeben. So bleibt ein Durchlauf reproduzierbar und wirkt dennoch abwechslungsreich. Das beigefügte Bild zeigt die Übersichtsszene mit allen verwendeten Shadern.
+
+![image_alt]()
+
 ## Architektur (Klassenstruktur, Interfaces)
 Das Projekt folgt der komponentenbasierten Architektur von Unity und ist nach Aufgabenbereichen in Ordnern gegliedert. Typische Bereiche sind Dungeon für Generierung und Datenmodell, Manager für Laufzeitsteuerung und Zustände, Controller für Eingabe und Spieleraktionen, Camera für Kameralogik, Spawning für das Platzieren von Inhalten, Interaction für Weltinteraktionen, Inventory und Items für Ausrüstung und Beute, Enemy für Gegner, MiniGame für die Zeichenrätsel, Saving für Persistenz, Shooting für Projektilsysteme sowie UI. Jede Komponente besitzt eine klar abgegrenzte Verantwortung und kommuniziert über Datenträger, Interfaces und Ereignisse, statt direkte Abhängigkeiten aufzubauen.
 
