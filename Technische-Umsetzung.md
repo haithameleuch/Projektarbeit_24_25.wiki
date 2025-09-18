@@ -16,7 +16,7 @@ An den Bosstüren liegt eine Nebelwand. Dafür nutzen wir einen Nebel-Shader mit
 
 Mehrere Materialeigenschaften werden zur Laufzeit per Skript gesetzt. Der Seed wählt zum Beispiel eine der vier Bodenfarbvarianten aus und kann Intensität, Tiling oder Geschwindigkeit der Effekte deterministisch vorgeben. So bleibt ein Durchlauf reproduzierbar und wirkt dennoch abwechslungsreich. Das beigefügte Bild zeigt die Übersichtsszene mit allen verwendeten Shadern.
 
-![image_alt]()
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/Shader.png?raw=true)
 
 ## Architektur (Klassenstruktur, Interfaces)
 Das Projekt folgt der komponentenbasierten Architektur von Unity und ist nach Aufgabenbereichen in Ordnern gegliedert. Typische Bereiche sind Dungeon für Generierung und Datenmodell, Manager für Laufzeitsteuerung und Zustände, Controller für Eingabe und Spieleraktionen, Camera für Kameralogik, Spawning für das Platzieren von Inhalten, Interaction für Weltinteraktionen, Inventory und Items für Ausrüstung und Beute, Enemy für Gegner, MiniGame für die Zeichenrätsel, Saving für Persistenz, Shooting für Projektilsysteme sowie UI. Jede Komponente besitzt eine klar abgegrenzte Verantwortung und kommuniziert über Datenträger, Interfaces und Ereignisse, statt direkte Abhängigkeiten aufzubauen.
