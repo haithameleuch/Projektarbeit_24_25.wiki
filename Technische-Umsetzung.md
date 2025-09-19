@@ -12,7 +12,7 @@ Die brüchige Wand erhält einen Twirl-Graph. Dieser dreht die UVs um ein Zentru
 
 Items bekommen einen Aura-Shader. Er rendert additiv ohne Tiefenschreiben, kombiniert einen vertikalen Farbverlauf mit einer zeitabhängigen Welle in den UVs und erzeugt so ein weiches, pulsierendes Leuchten, das Beute zuverlässig hervorhebt.
 
-An den Boss Türen liegt eine Nebelwand. Dafür nutzen wir einen Nebel-Shader mit zwei unterschiedlich skalierten und verschobenen Rausch Layern, die vertikal scrollen. Eine doppelte Pulsfunktion steuert die Emission zwischen einem minimalen und einem maximalen Wert. Der Pass rendert transparent mit Alpha-Blending und ohne Z-Write, dadurch legt sich der Nebel sauber vor die Tür und bleibt halb durchsichtig.
+An den Bosstüren liegt eine Nebelwand. Dafür nutzen wir einen Nebel-Shader mit zwei unterschiedlich skalierten und verschobenen Rausch Layern, die vertikal scrollen. Eine doppelte Pulsfunktion steuert die Emission zwischen einem minimalen und einem maximalen Wert. Der Pass rendert transparent mit Alpha-Blending und ohne Z-Write, dadurch legt sich der Nebel sauber vor die Tür und bleibt halb durchsichtig.
 
 Mehrere Materialeigenschaften werden zur Laufzeit per Skript gesetzt. Der Seed wählt zum Beispiel eine der vier Boden Farbvarianten aus und kann Intensität, Tiling oder Geschwindigkeit der Effekte deterministisch vorgeben. So bleibt ein Durchlauf reproduzierbar und wirkt dennoch abwechslungsreich. Das beigefügte Bild zeigt die Übersichtsszene mit allen verwendeten Shadern.
 
