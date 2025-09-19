@@ -5,7 +5,7 @@ Den Projektbericht selbst findet ihr in der Sidebar auf der rechten Seite. Er en
 
 Die Dokumentation zu unserem Code findet ihr [hier](https://haithameleuch.github.io/Projektarbeit_24_25/)
 
-Unsere Präsentation zur Projektarbeit findet ihr [hier](https://example.com/praesentation)
+Unsere Präsentation zur Projektarbeit findet ihr [hier](https://docs.google.com/presentation/d/11AYgKZ5HzGQ6d5sxzNRE0n35Y3O4zOYJZD3ARDghaMQ/edit?usp=sharing)
 
 ## Teammitglieder
 - Haitham El Euch
