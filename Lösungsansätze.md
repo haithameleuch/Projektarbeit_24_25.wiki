@@ -298,7 +298,7 @@ Die erste Unterklasse ist das Equipment. Das Equipment erhält, neben den von de
 Beim Equipment ist die Spitzhacke als besonderes Item noch hervorzuheben, weil sie es ermöglicht, bestimmte Wände innerhalb des Dungeons zu zerstören, um so neue Wege und Räume zu erreichen. Teilweise ist es so, dass die Spitzhacke essentiell zum Fortschritt ist, weil der Raum mit dem Boss-Schlüssel ohne Tür generiert werden kann.
 
 #### Boss-Schlüssel:
-Die zweite Unterklasse ist der Boss-Schlüssel. Dieser erhält keine neuen Werte, aber er implementiert in seiner „Use“-Methode die Logik, um den Boss-Raum zu öffnen und dabei verbraucht zu werden.
+Die zweite Unterklasse ist der Boss-Schlüssel. Dieser erhält keine neuen Werte, aber er implementiert in seiner „Use“-Methode die Logik, um den Bossraum zu öffnen und dabei verbraucht zu werden.
 Consumables:
 Die dritte Unterklasse sind die Consumables. Sie repräsentieren alle Items, die der Spieler benutzt, um einen oder mehrere Stats aufzufüllen. Dazu erhalten die Consumables einen Integer, der bestimmt, welcher Stat erhöht wird, und einen Float, der über die Menge entscheidet, die dem Stat hinzugefügt wird. Ähnlich wie beim Boss-Schlüssel wird durch die „Use“-Methode hier das Item verbraucht, aber anstatt eines Raumes zu öffnen, ist hier die Logik zum Erhöhen der Stats zu finden.
 
