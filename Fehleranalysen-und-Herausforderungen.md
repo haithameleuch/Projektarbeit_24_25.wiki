@@ -16,7 +16,8 @@ Das Verlängern der Kanten im Voronoi-Diagramm Richtung Unendlich erwies sich al
 ---
 
 Wir sehen das Dreieck in Schwarz und die Mittelsenkrechte in Blau. Die beiden roten Punkte liegen auf der blauen Geraden, einer der Punkte liegt im Dreieck, der Andere liegt außerhalb des Dreiecks. Wir nehmen dann die Richtung vom Mittelpunkt der Dreiecksseite zu dem Punkt, der außerhalb des Dreiecks ist, gehen dann aber vom Umkreismittelpunkt aus in diese Richtung. Zunächst wird die Kante sehr lang gemacht, um auf jeden Fall die Dungeon-Grenze zu berühren. Danach wird die Kante auf den Schnittpunkt mit der Dungeon-Grenze gekürzt.
-Voronoi Kanten falsch generiert:
+
+### Voronoi Kanten falsch generiert:
 Einige Kanten des Voronoi-Diagramms sind in die falsche Richtung generiert worden. Auch wenn der Fall sehr selten aufgetreten ist, haben wir versucht, das Problem zu finden und zu lösen. Das Problem war relativ schnell gefunden und gelöst. Das Problem war, dass bei den Vergleichen in der Point- und Edge-Klasse die genaue Äquivalenz überprüft wurde. Das ist bei Floats ein Problem, da immer Rundungsfehler auftreten können. Deshalb existiert in C# eine Methode, die zwei Floats vergleicht auf Basis einer kleinen Grenze, ab wann zwei Zahlen ungefähr gleich sind.
 
 ### Spieler Kamera laden
