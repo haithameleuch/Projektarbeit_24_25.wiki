@@ -5,11 +5,11 @@
 ## 📌 Übersicht
 
 - [🏠 Home](Home)
-- [🕒 Projektverlauf](Projektverlauf)
-- [🧠 Lösungsansätze](Lösungsansätze)
 - [💻 Technische Umsetzung](Technische-Umsetzung)
-- [🎮 Nutzung & Steuerung](Dokumentation-der-Nutzung)
+- [🧠 Lösungsansätze](Lösungsansätze)
 - [🐞 Probleme & Lösungen](Fehleranalysen-und-Herausforderungen)
+- [🎮 Nutzung & Steuerung](Dokumentation-der-Nutzung)
+- [🕒 Projektverlauf](Projektverlauf)
 - [🖼️ Mediengalerie](Screenshots-und-Medien)
 
 ---
