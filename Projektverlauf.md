@@ -371,7 +371,7 @@ Die Größe und Startposition zum Boden wurde an den Gegner angepasst, um ein st
 
 Die Türen in einem Gegnerraum schließen sich nach Betreten und öffnen sich nun erst, wenn alle Gegner besiegt sind. 
 
-Im Rahmen des Testens ist uns aufgefallen, dass der Effekt der Spitzhacke eine Mauer zerschlagen nicht an den Ablauf der Animation gekoppelt war, dies haben wir ebenfalls behoben und die Mauer kann nicht weniger als 0 Lebenspunkte haben (@Todo: check wie viel Leben die Mauer hat).
+Im Rahmen des Testens ist uns aufgefallen, dass der Effekt der Spitzhacke eine Mauer zerschlagen nicht an den Ablauf der Animation gekoppelt war, dies haben wir ebenfalls behoben und die Mauer kann nicht weniger als 0 Lebenspunkte haben.
 
 Um im Bossraum etwas anspruchsvollere Gegner anzutreffen, wurde eine Liste von Gegnern für den Bossraum erstellt und ebenfalls Hindernisse hinzugefügt, um einen bisher noch gar nicht genutzten Gegnertypen vollumfänglich einsetzen zu können. 
 
