@@ -1,5 +1,5 @@
 # Sprint 1
-**(18.10.2024 - 13.11.2024)**
+_(18.10.2024 - 13.11.2024)_
 
 Dieser Sprint markiert die Zusammenführung der Gruppe und den offiziellen Start der Projektgruppenarbeit. 
 
