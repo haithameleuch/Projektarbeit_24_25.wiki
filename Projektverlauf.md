@@ -17,8 +17,6 @@ Wir hatten uns zu Beginn darauf geeinigt, dass Meetings samstags von 9 bis 10 Uh
 Ebenfalls ist eine Einigung zustande gekommen hinsichtlich des Vorgehens im Projektmanagement. Durch die Industrieerfahrung einiger Gruppenmitglieder konnte hier sowohl auf Wissen aus der Praxis, als auch auf Vor- und Nachteile von Vorgehen zurückgegriffen werden. Prinzipiell standen agile, als auch iterative Verfahren, wobei schnell klar war, dass es agiles Vorgehen werden sollte, da diese in der Praxis verwendet werden. Hier fiel die Entscheidung auf Scrumban mit Sprints von zweiwöchiger Dauer inklusive eines Backlogs. Aufgaben sollten in der Regel innerhalb eines Sprints erledigt werden können und ein Meeting stellt sowohl den Beginn eines neuen Sprints, als auch das Ende des vergangenen Sprints dar.  
 
 Im Bereich der zu verwendenden Technologien haben wir uns für die Unity Engine und bei der Auswahl der Versionierung konnten wir uns für Git mit der zugehörigen Plattform GitHub einigen.
-
-
 ***
 # Sprint 2
 **(14.11.2024 - 29.11.2024)**
@@ -27,4 +25,5 @@ Im Bereich der zu verwendenden Technologien haben wir uns für die Unity Engine 
 
 ## Ergebnisse
 Dieser Sprint war für die Einarbeitung in Unity gedacht, um sich mit der Benutzeroberfläche, einiger grundlegender Konzepte und kleiner Tricks und Kniffe vertraut zu machen. 
+***
 
