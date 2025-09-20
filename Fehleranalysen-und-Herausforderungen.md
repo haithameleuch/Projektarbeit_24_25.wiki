@@ -1,7 +1,7 @@
 ## Technische Probleme
 ### Unsaubere Delaunay-Triangulierung
 Bei einer Delaunay-Triangulierung wurde im Kapitel Dungeon-Generierung geschrieben, dass ein Delaunay Dreieck als verletzt gilt, wenn ein Punkt, der nicht zum Dreieck gehört, in dessen Umkreis liegt. Es kann aber von Nöten sein, dass diese Definition so erweitert wird, dass ein Punkt, der genau auf dem Umkreis liegt, nicht als innerhalb gilt und deshalb eine valide Delaunay-Triangulierung liefert. Siehe im Beispiel:
-
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/Unsaubere_Delaunay.PNG)
 ---
 # Bild einfügen #
 ---
