@@ -278,10 +278,9 @@ Dabei war wichtig darauf zu achten, dass eine Erhöhung der momentanen Stats nic
 Die Methode für das Ausrüsten von Items behält im Gegensatz zu den einfachen Setter-Methoden den prozentualen Wert des Stats bei. Dafür haben wir uns entschieden, dass es nicht möglich ist, sich dadurch zu heilen, dass man eine Rüstung immer wieder an- und auszieht. Aber auch, damit nicht durch das Abrüsten der Tod des Spielers verursacht werden kann.
 
 
-## Items & Inventarsystem
-### Items:
+## Items
 Die Items sind Gegenstände, die im Dungeon verteilt werden und dem Spieler bestimmte Vorteile verschaffen können oder essentiell für den Fortschritt sind.
-#### Allgemeines:
+### Allgemeines:
 Alle Item-Typen haben ihre eigene Unterklasse der abstrakten Item-Klasse. Die Item-Klasse ist eine Scriptable-Object-Klasse, das bedeutet, dass Objekte dieser Klasse von überall in dem Spiel erreichbar sind und deshalb als Datenklassen sehr gut geeignet sind. Alle Items haben gemeinsam, dass sie einen Namen, eine Seltenheit, ein Spielobjekt, ein Icon haben und eine „Use“-Methode implementieren müssen.
 Der Name spiegelt wider, wie das Item angezeigt wird, aber er wird auch für den Vergleich von Items verwendet. Er besitzt damit die Funktion einer ID.
 Die Seltenheit sorgt dafür, wie wahrscheinlich ein Item im Dungeon erscheint und wird durch eine Farbe gezeigt:
@@ -293,26 +292,18 @@ Das Spielobjekt ist eine Referenz auf ein „Prefab“, welches in der Spielwelt
 Das Icon ist in der Ansicht des Inventars zu sehen und macht es dem Spieler leichter, die Gegenstände sofort zu erkennen.
 Die „Use“-Methode muss von jeder Unterklasse selbst mit Funktionen versehen werden.
 
-#### Equipment:
+### Equipment:
 Die erste Unterklasse ist das Equipment. Das Equipment erhält, neben den von der Item-Klasse geerbten Werten, noch eine Liste von Floats, die die Erhöhung der Stats angibt und einen Integer-Wert zwischen 0 und 5, dieser gibt an, wo die Ausrüstung angelegt wird. Die „Use“-Methode dieser Klasse ist für das Ausrüsten und Ablegen der Gegenstände verantwortlich und die damit einhergehende Erhöhung oder Reduzierung der Stats.
 Beim Equipment ist die Spitzhacke als besonderes Item noch hervorzuheben, weil sie es ermöglicht, bestimmte Wände innerhalb des Dungeons zu zerstören, um so neue Wege und Räume zu erreichen. Teilweise ist es so, dass die Spitzhacke essentiell zum Fortschritt ist, weil der Raum mit dem Boss-Schlüssel ohne Tür generiert werden kann.
 
-#### Boss-Schlüssel:
+### Boss-Schlüssel:
 Die zweite Unterklasse ist der Boss-Schlüssel. Dieser erhält keine neuen Werte, aber er implementiert in seiner „Use“-Methode die Logik, um den Bossraum zu öffnen und dabei verbraucht zu werden.
-Consumables:
+
+### Consumables:
 Die dritte Unterklasse sind die Consumables. Sie repräsentieren alle Items, die der Spieler benutzt, um einen oder mehrere Stats aufzufüllen. Dazu erhalten die Consumables einen Integer, der bestimmt, welcher Stat erhöht wird, und einen Float, der über die Menge entscheidet, die dem Stat hinzugefügt wird. Ähnlich wie beim Boss-Schlüssel wird durch die „Use“-Methode hier das Item verbraucht, aber anstatt eines Raumes zu öffnen, ist hier die Logik zum Erhöhen der Stats zu finden.
 
-#### Glyphs:
+### Glyphs:
 Die vierte und letzte Unterklasse ist die Glyphs-Klasse. Diese Klasse implementiert keine Funktion für die „Use“-Methode und erhält keine neuen Werte. Sie dient lediglich als Daten-Klasse für die Glyphen des Minispiels. So ist es möglich, dass der Spieler die Glyphen in der Spielwelt finden und beim Minispiel zeichnen und damit verlieren kann.
-
-### Inventar:
-Das Inventar lässt sich mit der Taste “I” öffnen, dabei wird die Zeit im Spiel angehalten, sodass keine Interaktion in der Spielwelt möglich ist, sondern nur im Inventar. Bei geöffneten Inventar zeigt sich folgendes Bild:
-
----
-#Bild einfügen
----
-
-In dieser Ansicht ist es möglich, durch Linksklick einen der Slots (in diesem Bild hellgrau hinterlegt) zu markieren und dann mit “E” ein Item zu benutzen oder mit “O” ein Item aus dem Inventar zu entfernen, falls ein Item vorhanden ist. Das Verwenden der Items wird so durchgeführt, dass das Inventar die “Use”-Methode des ausgewählten Items aufruft. Das Entfernen der Items löscht ein Item aus dem Item Slot, sollte der Slot danach leer sein, wird er zurück auf “NULL” gesetzt.
 
 ## Saving-System
 Das Saving-System basiert auf einer zentralen Datenstruktur namens SaveData, die den gesamten Spielfortschritt speichert und vom SaveSystemManager bereitgestellt wird. In SaveData liegen der Seed für die prozedurale Erzeugung und die aktuelle Ebene, außerdem der Dungeonzustand mit aktueller Raumkennung, Besuchsflags für alle Räume, dem Öffnungszustand der Boss-Tür und einem Flag für den abgeschlossenen Bosskampf. Zerstörbare Wände erhalten fortlaufende Indizes, zu jedem Eintrag sichern wir Aktivität und Trefferpunkte. Für die Minispiele halten wir je ein Flag, ob die Aufgabe bereits gelöst wurde. Zum Spielerzustand speichern wir Position, Blickrichtung des Spielers und Blickrichtung der Kamera sowie zwei Listen für aktuelle und maximale Charakterwerte. Sammelbare Welt-Items verwalten wir über eine boolesche Liste, damit eingesammelte Objekte nach dem Laden nicht erneut erscheinen. Inventar und Ausrüstung liegen als feste Felder mit ItemInstance vor und werden vom SaveSystemManager bei Bedarf in ein vier-mal-fünf Raster für das Inventar und ein drei-mal-zwei Raster für die Ausrüstung übersetzt und beim Speichern wieder in die Arrays zurückgeführt.
