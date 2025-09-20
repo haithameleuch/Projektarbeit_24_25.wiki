@@ -22,5 +22,3 @@ Bei der Speicherung der Rotation der Spieler Kamera entstand das Problem, dass d
 
 ### Gebrochene Referenzen
 Gegen Ende haben wir die Ordnerstruktur aufgeräumt und dabei Ordner und Skripte umbenannt sowie Assets in neue Bereiche verschoben. Dadurch änderten sich an mehreren Stellen GUIDs und Klassennamen und Unity konnte Referenzen in Szenen, Prefabs und ScriptableObjects nicht mehr auflösen. In der Folge erschienen fehlende Komponenten und leere Felder, Türen und Spawner verloren ihre Verknüpfungen und einzelne Manager ließen sich nicht mehr instanziieren. Wir haben alle betroffenen Szenen und Prefabs geöffnet, fehlende Skripte ersetzt, Referenzen zu Prefabs, ScriptableObjects und Events neu gesetzt und anschließend einen klaren Ablauf festgelegt. Verschieben und Umbenennen erfolgt nur noch im Unity Editor, Meta Dateien bleiben im Versionskontrollsystem erhalten, Klassen werden immer zusammen mit dem Dateinamen umbenannt und größere Änderungen werden in kleinen Schritten mit Zwischenläufen vorgenommen. So lassen sich gelöste Referenzen zuverlässig wiederherstellen und erneute Ausfälle vermeiden.
-
-## Was wir daraus gelernt haben
