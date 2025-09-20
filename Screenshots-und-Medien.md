@@ -5,6 +5,11 @@
 ## Kämpfe & Gegner
 
 ![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/BattleScene.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/GhostEnemys.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/Drone.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/Spawnling1.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/Spawnling2.png?raw=true)
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/ShooterSide.png?raw=true)
 
 ## Rätselräume / Minispiele
 
