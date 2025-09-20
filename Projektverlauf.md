@@ -4,13 +4,13 @@
 Dieser Sprint markiert die Zusammenführung der Gruppe und den offiziellen Start der Projektgruppenarbeit. 
 
 ## Ziele:
-> Grundlegende Diskussion und Abstimmung hinsichtlich verwendeter Technologien (Unity vs Unreal, Git vs SVN) durchführen
-> Abstimmung welches Vorgehen im Projektmanagement 
-> Vereinbarkeit von regelmäßigen Meetings auf einheitliche Zeiträume
-> Abgleichung von präferierten Aufgabenbereichen und bisheriger Kenntnisstände
+* Grundlegende Diskussion und Abstimmung hinsichtlich verwendeter Technologien (Unity vs Unreal, Git vs SVN) durchführen
+* Abstimmung welches Vorgehen im Projektmanagement 
+* Vereinbarkeit von regelmäßigen Meetings auf einheitliche Zeiträume
+* Abgleichung von präferierten Aufgabenbereichen und bisheriger Kenntnisstände
  
 ## Ergebnisse:
-> Zuerst haben grobe Absprachen stattgefunden, wie in welchem Bereich Präferenzen liegen zu arbeiten, bisheriger Kenntnisstand und weiteres.  
+Zuerst haben grobe Absprachen stattgefunden, wie in welchem Bereich Präferenzen liegen zu arbeiten, bisheriger Kenntnisstand und weiteres.  
 
 Wir hatten uns zu Beginn darauf geeinigt, dass Meetings samstags von 9 bis 10 Uhr oder mittwochs zwischen 13 und 14 Uhr oder ab 21 Uhr stattfinden können.  
 
@@ -21,7 +21,7 @@ Im Bereich der zu verwendenden Technologien haben wir uns für die Unity Engine 
 # Sprint 2
 **_(14.11.2024 - 29.11.2024)_**
 ## Ziele:
-- Einarbeitung in Unity mit Hilfe von Youtube Tutorials und oder kleiner eigener Ideen um Vertrauen in die Engine, als auch die Verwendung dieser zu schaffen
+* Einarbeitung in Unity mit Hilfe von Youtube Tutorials und oder kleiner eigener Ideen um Vertrauen in die Engine, als auch die Verwendung dieser zu schaffen
 
 ## Ergebnisse
 Dieser Sprint war für die Einarbeitung in Unity gedacht, um sich mit der Benutzeroberfläche, einiger grundlegender Konzepte und kleiner Tricks und Kniffe vertraut zu machen. 
@@ -29,13 +29,13 @@ Dieser Sprint war für die Einarbeitung in Unity gedacht, um sich mit der Benutz
 # Sprint 3
 **_(30.11.2024 - 13.12.2024)_**
 ## Ziele: 
-`Festlegung eines Projektleiter``
-`weiteren Branch als Zwischenstufe zwischen Entwicklungsstand & main anlegen, um Versionierung zu verfeinern und immer eine funktionierende Version verfügbar zu haben``
-`weiterführende Einarbeitung in Unity``
-`grundlegende Struktur des Projekts in Unity erstellen``
-`Erstellung des Projekts auf GitHub``
-`Steuerungsmöglichkeit des Spielers``
-`Dungeongenerierung mit vorgefertigten Räumen``
+* Festlegung eines Projektleiter
+* weiteren Branch als Zwischenstufe zwischen Entwicklungsstand & main anlegen, um Versionierung zu verfeinern und immer eine funktionierende Version verfügbar zu haben
+* weiterführende Einarbeitung in Unity
+* grundlegende Struktur des Projekts in Unity erstellen
+* Erstellung des Projekts auf GitHub
+* Steuerungsmöglichkeit des Spielers
+* Dungeongenerierung mit vorgefertigten Räumen
 
 ## Ergebnisse: 
 Ein Projektleiter wurde gefunden, der die Kommunikation nach außen hin durchführt und innerhalb der Gruppe Termine organisiert. 
@@ -47,16 +47,16 @@ Das Projekt wurde in Unity erstellt und auf GitHub angelegt. Ebenfalls wurden di
 # Sprint 4
 **_(14.12.2024 - 27.12.2024)_**
 ## Ziele:
-Aufgabenerstellung mit Beschreibung, Priorität und Größe
-Zuweisung der Aufgaben und Abarbeitung dieser kleineren einführenden Aufgaben
-Erstellung eines Canvas, um Nutzer Zahlen schreiben lassen zu können
-Erkennung von handgeschriebenen Zahlen mit Hilfe von KI
-Einfaches Lebenspunkte-System mit Darstellung der Lebenspunkte des Spielers
-Zufällige Platzierung von Gegenständen
-Korrektur des Verhaltens der schießbaren Projektile des Spielers
-Einfaches Inventarsystem
-Aufsammeln von Gegenständen
-Einführung von Raumtypen
+* Aufgabenerstellung mit Beschreibung, Priorität und Größe
+* Zuweisung der Aufgaben und Abarbeitung dieser kleineren einführenden Aufgaben
+* Erstellung eines Canvas, um Nutzer Zahlen schreiben lassen zu können
+* Erkennung von handgeschriebenen Zahlen mit Hilfe von KI
+* Einfaches Lebenspunkte-System mit Darstellung der Lebenspunkte des Spielers
+* Zufällige Platzierung von Gegenständen
+* Korrektur des Verhaltens der schießbaren Projektile des Spielers
+* Einfaches Inventarsystem
+* Aufsammeln von Gegenständen
+* Einführung von Raumtypen
 
 ## Ergebnisse:
 Wir hatten zu Beginn des Sprints klar definierte Aufgaben erstellt und diese zugewiesen an entsprechende Personen. 
