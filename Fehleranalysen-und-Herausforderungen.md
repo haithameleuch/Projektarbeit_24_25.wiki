@@ -10,9 +10,7 @@ In diesem Bild sieht man in Schwarz ein Quadrat zur Begrenzung und die Linien, d
 ### Verlängern der äußeren Voronoi-Kanten
 Das Verlängern der Kanten im Voronoi-Diagramm Richtung Unendlich erwies sich als sehr schwieriges Problem. Es kam zum Problem, wenn der Umkreismittelpunkt außerhalb des Dreiecks lag, weil dann die Kante in die falsche Richtung verlängert wurde.Einige der ersten Versuche haben einige Probleme gelöst aber nach kurzer Zeit und bestimmten Punkteverteilungen traten Fehlgebildete Kanten auf. Nach viel Zeit und Gedanken ist dann aber die Lösung gefunden worden. Der Kerngedanke wird in dieser Zeichnung deutlich:
 
----
-# Bild einfügen #
----
+![image_alt](https://github.com/haithameleuch/Projektarbeit_24_25/blob/main/Projektarbeit/Images/Loesung_Voronoi.PNG)
 
 Wir sehen das Dreieck in Schwarz und die Mittelsenkrechte in Blau. Die beiden roten Punkte liegen auf der blauen Geraden, einer der Punkte liegt im Dreieck, der Andere liegt außerhalb des Dreiecks. Wir nehmen dann die Richtung vom Mittelpunkt der Dreiecksseite zu dem Punkt, der außerhalb des Dreiecks ist, gehen dann aber vom Umkreismittelpunkt aus in diese Richtung. Zunächst wird die Kante sehr lang gemacht, um auf jeden Fall die Dungeon-Grenze zu berühren. Danach wird die Kante auf den Schnittpunkt mit der Dungeon-Grenze gekürzt.
 
