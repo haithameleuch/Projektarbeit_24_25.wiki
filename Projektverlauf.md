@@ -4,13 +4,13 @@
 Dieser Sprint markiert die Zusammenführung der Gruppe und den offiziellen Start der Projektgruppenarbeit. 
 
 ## Ziele:
-- Grundlegende Diskussion und Abstimmung hinsichtlich verwendeter Technologien (Unity vs Unreal, Git vs SVN) durchführen  
-- Abstimmung welches Vorgehen im Projektmanagement  
-- Vereinbarkeit von regelmäßigen Meetings auf einheitliche Zeiträume  
-- Abgleichung von präferierten Aufgabenbereichen und bisheriger Kenntnisstände  
-
+> Grundlegende Diskussion und Abstimmung hinsichtlich verwendeter Technologien (Unity vs Unreal, Git vs SVN) durchführen
+> Abstimmung welches Vorgehen im Projektmanagement 
+> Vereinbarkeit von regelmäßigen Meetings auf einheitliche Zeiträume
+> Abgleichung von präferierten Aufgabenbereichen und bisheriger Kenntnisstände
+ 
 ## Ergebnisse:
-Zuerst haben grobe Absprachen stattgefunden, wie in welchem Bereich Präferenzen liegen zu arbeiten, bisheriger Kenntnisstand und weiteres.  
+> Zuerst haben grobe Absprachen stattgefunden, wie in welchem Bereich Präferenzen liegen zu arbeiten, bisheriger Kenntnisstand und weiteres.  
 
 Wir hatten uns zu Beginn darauf geeinigt, dass Meetings samstags von 9 bis 10 Uhr oder mittwochs zwischen 13 und 14 Uhr oder ab 21 Uhr stattfinden können.  
 
