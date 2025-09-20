@@ -1,5 +1,5 @@
 # Sprint 1
-_(18.10.2024 - 13.11.2024)_
+**_(18.10.2024 - 13.11.2024)_**
 
 Dieser Sprint markiert die Zusammenführung der Gruppe und den offiziellen Start der Projektgruppenarbeit. 
 
@@ -19,7 +19,7 @@ Ebenfalls ist eine Einigung zustande gekommen hinsichtlich des Vorgehens im Proj
 Im Bereich der zu verwendenden Technologien haben wir uns für die Unity Engine und bei der Auswahl der Versionierung konnten wir uns für Git mit der zugehörigen Plattform GitHub einigen.
 ***
 # Sprint 2
-**(14.11.2024 - 29.11.2024)**
+**_(14.11.2024 - 29.11.2024)_**
 ## Ziele:
 - Einarbeitung in Unity mit Hilfe von Youtube Tutorials und oder kleiner eigener Ideen um Vertrauen in die Engine, als auch die Verwendung dieser zu schaffen
 
@@ -27,17 +27,17 @@ Im Bereich der zu verwendenden Technologien haben wir uns für die Unity Engine 
 Dieser Sprint war für die Einarbeitung in Unity gedacht, um sich mit der Benutzeroberfläche, einiger grundlegender Konzepte und kleiner Tricks und Kniffe vertraut zu machen. 
 ***
 # Sprint 3
-(30.11.2024 - 13.12.2024)
-Ziele: 
-Festlegung eines Projektleiter
-weiteren Branch als Zwischenstufe zwischen Entwicklungsstand & main anlegen, um Versionierung zu verfeinern und immer eine funktionierende Version verfügbar zu haben
-weiterführende Einarbeitung in Unity
-grundlegende Struktur des Projekts in Unity erstellen
-Erstellung des Projekts auf GitHub
-Steuerungsmöglichkeit des Spielers
-Dungeongenerierung mit vorgefertigten Räumen
+**_(30.11.2024 - 13.12.2024)_**
+## Ziele: 
+`Festlegung eines Projektleiter``
+`weiteren Branch als Zwischenstufe zwischen Entwicklungsstand & main anlegen, um Versionierung zu verfeinern und immer eine funktionierende Version verfügbar zu haben``
+`weiterführende Einarbeitung in Unity``
+`grundlegende Struktur des Projekts in Unity erstellen``
+`Erstellung des Projekts auf GitHub``
+`Steuerungsmöglichkeit des Spielers``
+`Dungeongenerierung mit vorgefertigten Räumen``
 
-Ergebnisse: 
+## Ergebnisse: 
 Ein Projektleiter wurde gefunden, der die Kommunikation nach außen hin durchführt und innerhalb der Gruppe Termine organisiert. 
 
 Es wurde ein neuer Branch development angelegt, welcher mit einer Pflicht zum Erstellen eines Pull Requests ausgestattet wurde. Diese Pull Requests müssen genehmigt werden, um auf den development Branch Änderungen hinzufügen zu können. 
@@ -45,8 +45,8 @@ Es wurde ein neuer Branch development angelegt, welcher mit einer Pflicht zum Er
 Das Projekt wurde in Unity erstellt und auf GitHub angelegt. Ebenfalls wurden die Steuerungsmöglichkeiten für den Spieler eingebaut, sodass er zwischen einer Top-Down-Perspektive und einer Third-Person-Ansicht wechseln konnte. Es wurde auch ermöglicht, den Spieler mittels der Tasten W, A, S & D zu bewegen und mit Leertaste Projektile abfeuern. 
 ***
 # Sprint 4
-(14.12.2024 - 27.12.2024)
-Ziele:
+**_(14.12.2024 - 27.12.2024)_**
+## Ziele:
 Aufgabenerstellung mit Beschreibung, Priorität und Größe
 Zuweisung der Aufgaben und Abarbeitung dieser kleineren einführenden Aufgaben
 Erstellung eines Canvas, um Nutzer Zahlen schreiben lassen zu können
@@ -58,7 +58,7 @@ Einfaches Inventarsystem
 Aufsammeln von Gegenständen
 Einführung von Raumtypen
 
-Ergebnisse:
+## Ergebnisse:
 Wir hatten zu Beginn des Sprints klar definierte Aufgaben erstellt und diese zugewiesen an entsprechende Personen. 
 
 Es wurde ein Canvas zum Schreiben von Zahlen eingefügt und diese konnte mit einer KI ausgelesen und geprüft werden. 
