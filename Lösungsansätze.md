@@ -314,42 +314,42 @@ Die Ablage erfolgt als JSON in einer Datei namens save.json im persistenten Date
 
 ## Alternativen und Entscheidungen
 
-###Spielengine
+### Spielengine
 Eine Spielengine ist eine Software und zugleich Framework, welche den Entwicklern einige Programmier- & Handhabungsaufgaben abnimmt. Sie bietet in der Regel eine Benutzeroberfläche, um Objekte oder Skripte direkt an andere Objekte oder Skripte anzuhängen oder zu übergeben. In manchen Bereichen dieser Engines wird visual scripting ermöglicht, was meist keine direkten Programmierkenntnisse benötigt, sondern durch Bausteine und die Verknüpfung dieser werden Programme oder Skripte erstellt. Zur Auswahl an Spielengines standen für uns die Unity und Unreal Engine.
 
-####Unity
+#### Unity
 Die Spielengine, die von Unity Technologies entwickelt wird, heißt Unity. Diese Engine verwendet die Programmiersprache C# und bietet auch begrenztes visual scripting an, meist aber für Shader. Sie ist kostenlos verfügbar, solange man sie im nicht-kommerziellen Bereich verwendet oder als Schüler und Student. Ansonsten müssen Lizenzgebühren bezahlt werden, dieses System ist umfangreicher aufgestellt, ist aber für unseren Fall nicht von Bedeutung. Gleichzeitig kommt die kostenpflichtige Variante auch mit weiteren Funktionsumfängen, die für unseren Anwendungsfall aber nicht notwendig sind. Anwendung findet sie in vielen Spielen, meist von unabhängigen Entwicklern. Einige Gruppenmitglieder haben bereits vor Projektstart Erfahrung mit dieser Engine sammeln dürfen.
 
-####Unreal Engine
+#### Unreal Engine
 Epic Games Spielengine nennt sich Unreal Engine. Diese Firma entwickelte auch Spiele, wie Fortnite oder Rocket League. Diese Engine findet auch dort direkt Anwendung, wodurch diese von der entwickelnden Firma direkt auf die Anwendung erprobt wird. Die Programmiersprache hier ist C++, allerdings ist hier auch die Möglichkeit komplett darauf zu verzichten und alles mit Hilfe von visual scripting. Die Community hier ist kleiner als die von Unity, vermutlich aufgrund der Programmiersprache C++. Hier werden Lizenzgebühren erst ab einem Umsatz von 1 Millionen US-Dollar fällig in Höhe von 5%. Mit dieser Engine hatte keiner bisher gearbeitet.
  
-####Entscheidung
+#### Entscheidung
 Wir haben uns aufgrund der Vorerfahrung von einigen Gruppenmitgliedern für die Unity Engine entschieden, da dies die Einarbeitungszeit abnimmt und gleichzeitig den unerfahrenen Gruppenmitgliedern Unterstützung geboten werden kann. 
 
-###Projektvorgehensmodell
+### Projektvorgehensmodell
 Zu Beginn haben wir uns kurz über die Möglichkeit zwischen agilen und iterativen Vorgehen beraten und sehr schnell auf den gemeinsamen Nenner gekommen, dass wir agil vorgehen wollen, da diese Varianten in der Industrie verwendet werden.
  
-####Scrum
+#### Scrum
 Bei Scrum gibt es Sprints, die zeitlich terminiert sind, in der Regel dauern diese 2 bis 4 Wochen an. Aufgaben werden über einen Backlog gepflegt, welcher einen Aufgabenkatalog darstellt, die es zu erledigen gilt bis zum Ende des Projekts oder eines Zyklus des Produkts. und aus welchem die Aufgaben für den Sprint definiert werden. Täglich finden auch 15 minütige Meetings statt, die zur Besprechung von möglichen Schwierigkeiten oder Problemen der Aufgaben dienen. Man versucht hier die Planung von Aufgaben maximal in der Größe eines Sprints zu halten, damit diese schaffbar sind. Sind diese zu groß, werden sie weiter unterteilt. Diese Variante eignet sich sehr gut bei großen, komplexen und langfristigen Projekten, auch für die kontinuierliche Produktentwicklung, solange das Ziel ist den Prozess effizienter zu gestalten.
 
-####Kanban
+#### Kanban
 Aufgaben werden bei Kanban ebenfalls mit einem Backlog gepflegt, allerdings gibt es hier keine festgelegten Sprints, sondern es werden Aufgaben wie bei einer To-Do-Liste abgearbeitet. Dabei werden sie zu Beginn aus dem Backlog herausgenommen, sobald man diese anfängt zu bearbeiten und verschiebt diese je nach Organisation weiter, je weiter der Fortschritt der Aufgabe voranschreitet. Standard oder Minimum sind dabei Bearbeitung und Erledigt als Zustände, die durch Spalten am Kanbanboard, dem “Schwarzen Brett” der Aufgaben, dargestellt werden. Die erste Spalte ist dabei der Backlog, aus dem immer die Aufgaben herausgenommen werden. Dieses Vorgehen eignet sich gut für Support- und Wartungsteams, aber auch für die Produktentwicklung. 
 
-####Scrumban
+#### Scrumban
 Scrumban setzt sich aus den Worten Scrum und Kanban zusammen und will die Vorteile aus beiden Modellen vereinen: die Flexibilität durch das Board von Kanban und die Grundfunktionen von Scrum. Es gibt auch ein Schwarzes Brett wie bei Kanban, das ebenfalls individuell erweitert werden kann, also gibt es keine Unterschiede dahingehend. Verwendet wird Scrumban gerne von Startups verwendet oder für die Produktentwicklung.
 
-####Entscheidung
+#### Entscheidung
 Am Ende des Tages kann man sich für jedes Vorgehensmodell entscheiden, da dort der Teufel im Detail liegt. Jedes Team hat seine Eigenheiten im Vorgehen, weil jedes Team andere Bedürfnisse und Menschen hat, somit gibt es exakte Varianten, wie Sand am Meer. 
 Wir haben uns allerdings für Scrumban entschieden, da es eben für Startups und somit auch für kleinere Teams gut geeignet ist. Gleichzeitig wollten wir auch keine täglichen Meetings haben, da das unseren Rahmen sprengen würde und man vermutlich nicht täglich am Projekt arbeiten würde, im Gegensatz zu einer Vollzeitstelle in der Wirtschaft.
  
-###Versionsverwaltungssystem
+### Versionsverwaltungssystem
 Versionierungssysteme sollen die Entwickler unterstützen, kollaborativ an einem Projekt arbeiten zu können, um somit die Effizienz zu steigern. Bei den Varianten gibt es verschiedene Herangehensweisen. Beide folgenden Optionen sind freie Software und uneingeschränkt nutzbar.
 
-####Git
+#### Git
 Git ist ein verteiltes Versionierungsverwaltungssystem, das am meisten in der Wirtschaft verwendet wird. Es erlaubt, eine Kopie des gesamten Projekts auf dem eigenen Gerät zu speichern, ohne Einschränkungen hinsichtlich der Schreiberlaubnis zu haben. Es verfolgt Änderungen anhand der Inhalte der Dateien. Man kann es über die Kommandozeile bedienen oder über eine Benutzeroberfläche, dafür gibt es verschiedene Möglichkeiten und explizite Software, welche die Bedienung erleichtern soll. Einige Gruppenmitglieder haben bereits vor Projektstart Erfahrung mit Git sammeln dürfen.
 
-####SVN
+#### SVN
 SVN ist ein zentrales Versionierungsverwaltungssystem. Alle Benutzer können auf das Projekt zugreifen. Hier werden Änderungen über die Dateien selbst aufgenommen, das bedeutet, dass nicht allein der Inhalt, sondern die Änderung von Dateien anhand des Pfades gespeichert werden. Daraus resultiert, dass der erste Benutzer, der eine Datei bearbeitet, diese blockiert, bis seine Änderungen veröffentlicht wurden im zentralen Projekt. Erst dann kann jemand anderes die Datei verändern. Auch hierfür gibt es Benutzeroberflächen, die einem die Bedienung angenehmer gestalten.
 
-####Entscheidung
+#### Entscheidung
 Ähnlich zu der Wahl bei der Spielengine, haben wir bei dem Versionierungsverwaltungssystem für die bereits bekannte Variante entschieden, da noch nicht alle Mitglieder Erfahrungen mit dem kollaborativen Arbeiten sammeln durften über ein solches System. Ein weiterer Aspekt war die aktuelle Anwendung in der Industrie, deshalb fiel die Entscheidung hier auch sehr schnell und leicht auf Git. 
