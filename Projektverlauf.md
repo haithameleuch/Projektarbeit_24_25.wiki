@@ -21,7 +21,7 @@ Im Bereich der zu verwendenden Technologien haben wir uns für die Unity Engine 
 
 ***
 # Sprint 2
-** (14.11.2024 - 29.11.2024) **
+**(14.11.2024 - 29.11.2024)**
 ## Ziele:
 - Einarbeitung in Unity mit Hilfe von Youtube Tutorials und oder kleiner eigener Ideen um Vertrauen in die Engine, als auch die Verwendung dieser zu schaffen
 
