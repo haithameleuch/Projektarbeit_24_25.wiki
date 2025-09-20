@@ -74,22 +74,22 @@ Das Inventarsystem wurde eingebaut und konnte mit der I-Taste geöffnet werden.
 Eine Korrektur am Projektilverhalten hat stattgefunden, sodass diese immer geradeaus in Blickrichtung des Spielers fliegen. 
 ***
 # Sprint 5
-(28.12.2024 - 10.01.2025)
-Ziele:
-Erstellung weiterführender Aufgaben
-Gegner fügt Spieler Schaden zu
-Spieler fügt Gegner Schaden zu
-Erstellung von Raumvorlagen
-Verwalten des aktuellen Raumes
-Entfernen von Gegenständen aus dem Inventar
-Verwenden eines Gegenstandes hinsichtlich zukünftig geplanter Gegenstände wie Heilungstränke
-Interactable Interface erweitern 
-wiederholbare Interaktionen 
-wenn man Interaktionstrigger-Bereich verlässt
-Zuweisung der weiterführenden Aufgaben
-Diskussion über die Verwendung von Raycasts mit anschließender Entscheidung
+**_(28.12.2024 - 10.01.2025)_**
+## Ziele:
+* Erstellung weiterführender Aufgaben
+* Gegner fügt Spieler Schaden zu
+* Spieler fügt Gegner Schaden zu
+* Erstellung von Raumvorlagen
+* Verwalten des aktuellen Raumes
+* Entfernen von Gegenständen aus dem Inventar
+* Verwenden eines Gegenstandes hinsichtlich zukünftig geplanter Gegenstände wie Heilungstränke
+* Interactable Interface erweitern 
+* wiederholbare Interaktionen 
+* wenn man Interaktionstrigger-Bereich verlässt
+* Zuweisung der weiterführenden Aufgaben
+* Diskussion über die Verwendung von Raycasts mit anschließender Entscheidung
 
-Ergebnisse:
+## Ergebnisse:
 Wenn ein Gegner mit dem Spieler kollidiert, wird diesem Schaden zugefügt und somit seine Lebenspunkte reduziert. Sollte ein Spieler einen Gegner mit seinen Projektilen treffen, so erleiden diese ebenfalls Schaden und werden besiegt und aus der Szene entfernt.
 
 Es wurden Raumvorlagen, orientiert an ihren Typen, mit Hilfe von ScriptableObjects hinzugefügt.
@@ -101,8 +101,8 @@ Der Spieler kann nun aus dem Inventar Gegenstände entfernen, die final entfernt
 Das Interface IInteractable hat die Methoden OnExit und ShouldRepeat bekommen, um Interaktionen wiederholbar machen zu können und Verhalten abbilden zu können, das geschehen soll beim Verlassen des Triggerbereichs des Interaktionselements.
 ***
 # Sprint 6
-(11.01.2025 - 07.02.2025)
-Ziele:
+**_(11.01.2025 - 07.02.2025)_**
+## Ziele:
 Interaktions-Hinweis in der Nähe des Canvas
 Tür-Aktion abhängig vom Minispiel-Status
 Aktualisierung des Frameworks für die Erstellung von Benutzeroberflächen
@@ -110,7 +110,7 @@ Aufsammeln von Items mit einer Anzahl von 0
 Erstellen von Item Vorlagen
 Zufällige Auswahl eines Gegenstandes aus Liste
 
-Ergebnisse:
+## Ergebnisse:
 Wenn der Spieler in die Nähe eines Minispiel-Canvas kommt, bekommt er einen Hinweis, dass er die G-Taste drücken muss, um damit zu interagieren und eine Kamerafahrt zum Minispiel Canvas auszulösen.
 
 Betritt man einen Minispielraum werden die Türen geschlossen und erst geöffnet bei erfolgreicher Absolvierung dieser. 
@@ -126,34 +126,34 @@ Eine Verteiler-Klasse wurde erstellt, die eine Liste von Objekten beliebigen Typ
 Aufgrund der anstehenden Klausurphase haben sich die Gruppenmitglieder dazu entschieden, sich einmal pro Monat zu treffen.
 ***
 # Sprint 7
-(08.02.2025 - 07.03.2025)
+**_(08.02.2025 - 07.03.2025)_**
 Wir mussten uns neu organisieren, weil uns ein Gruppenmitglied auf eigenen Wunsch hin verlassen hat. Daraufhin haben wir diesen Sprint dazu genutzt, ein Lastenheft zu schreiben, um für uns klare und messbare Ziele zu formulieren. 
 ***
 # Sprint 8
-(08.03.2025 - 03.04.2025)
+**_(08.03.2025 - 03.04.2025)_**
 Ziel dieses Sprints war es, gemeinsam die Aufgaben zu besprechen, zu beschreiben und zu verteilen an die jeweiligen Gruppenmitglieder. Dies konnten wir zum Ende des Sprints als Ergebnisse vorweisen. 
 ***
 # Sprint 9
-(04.04.2025 - 17.04.2025)
-Ziele:
-Erstellung der Aufgaben aus Lastenheft
-Versehung der Aufgaben mit Priorität und geschätzter Größe
-Einteilung der Gruppenmitglieder in primäre Aufgabengebiete 
-Initiale Diskussion zu Speicherung des Spielzustandes
+**_(04.04.2025 - 17.04.2025)_**
+## Ziele:
+* Erstellung der Aufgaben aus Lastenheft
+* Versehung der Aufgaben mit Priorität und geschätzter Größe
+* Einteilung der Gruppenmitglieder in primäre Aufgabengebiete 
+* Initiale Diskussion zu Speicherung des Spielzustandes
 
-Ergebnisse:
+## Ergebnisse:
 Alle Aufgaben, die im Lastenheft aufgeführt wurden, wurden ins Kanban Board gepflegt mit Priorität und geschätzter Größe. 
 
 Es wurde eine initiale Diskussion darüber geführt, wie man unser Spiel speichern kann, um Fortschritt zu speichern. Dabei ist aufgefallen, dass wir einen Seed brauchen, um bei unseren randomisierten Vorgehen Determinismus zu gewährleisten. 
 ***
 # Sprint 10
-(18.04.2025 - 08.05.2025)
-Ziele:
-Verschiedene Shader einbauen um visuelle Erscheinung zu verbessern
-Einbindung erster verschiedener Gegnertypen
-Erstellung des Dungeons nach dem Prinzip eines Voronoi-Diagramms
+**_(18.04.2025 - 08.05.2025)_**
+## Ziele:
+* Verschiedene Shader einbauen um visuelle Erscheinung zu verbessern
+* Einbindung erster verschiedener Gegnertypen
+* Erstellung des Dungeons nach dem Prinzip eines Voronoi-Diagramms
 
-Ergebnisse:
+## Ergebnisse:
 Wellen, Vertex-Displacement und Voronoi Shader wurden in das Projekt eingefügt und für die spätere Verwendung vorbereitet. 
 
 Das Paket ML-Agents wurde in das Projekt eingebunden und in einer Testszene verwendet mit zwei verschiedenen Gegnertypen, welche beide den Spieler verfolgen. Einer simpel, ohne Hindernisse umgehen zu können und der andere kann Hindernisse überwinden. Dritter Gegnertyp ist in Arbeit
@@ -161,16 +161,16 @@ Das Paket ML-Agents wurde in das Projekt eingebunden und in einer Testszene verw
 Die Grundlegende Strukur der neuen Dungeon-Generierung wurde gelegt, welche noch kleine Unregelmäßigkeiten aufweist in der Kantengenerierung.
 ***
 # Sprint 11
-(09.05.2025 - 21.05.2025)
-Ziele:
-Einbauen eines Pausemenüfensters
-Einbauen eines Startbildschirms für das Spiel
-Korrektur der Dungeongenerierung
-Setzen von Türen in Dungeonmauern
-Erhöhung der Wartbarkeit des Codes der Dungeongenerierung
-Speicherung des Seeds für die Initialisierung bei Verwendung von zufälligen Werten
+**_(09.05.2025 - 21.05.2025)_**
+## Ziele:
+* Einbauen eines Pausemenüfensters
+* Einbauen eines Startbildschirms für das Spiel
+* Korrektur der Dungeongenerierung
+* Setzen von Türen in Dungeonmauern
+* Erhöhung der Wartbarkeit des Codes der Dungeongenerierung
+* Speicherung des Seeds für die Initialisierung bei Verwendung von zufälligen Werten
 
-Ergebnisse:
+## Ergebnisse:
 Um das Spiel zu speichern, einen bisherigen Spielstand zu laden oder das Spiel sogar zu verlassen, wurde ein Pausemenüfenster implementiert. Hierfür wurde eine Klasse UIManager erstellt, welcher die generelle 2D-Benutzeroberfläche steuern soll. Hinzu kam ein ButtonManager welcher die Buttoninteraktionen mit dem Pausemenü ermöglicht, aber noch keine Auswirkungen hatte, außer Konsolenausgaben zu senden. Der UIManager hat auch die Eingabe des Spielers unterbunden, sodass man nicht die Spielszene beeinflusst, während man im Pausemenü ist.
 
 In einer neuen Szene wurde ein Startbildschirm eingebaut, welcher die Spielszene laden soll, sobald auf den entsprechenden Button geklickt wird. 
@@ -184,19 +184,19 @@ Um der erschwerten Wartbarkeit des Codes der Dungeongenerierung entgegenzuwirken
 Für die Reproduzierbarkeit von der Erstellung des Dungeons und anderer Generierungen mithilfe von zufälligen Werten wurde ein globaler Wert angelegt und gespeichert, der die Zufallsverteilung initialisiert. 
 ***
 # Sprint 12
-(22.05.2025 - 05.06.2025)
-Ziele:
-Visuelle Darstellung der Gegner
-Verschiedene Varianten von Gegnern
-Hinzufügen eines weiteren Minispiels
-Nachverfolgung von besuchten Räumen bei neuer Dungeongenerierung
-Türschließmechanismus für Raumtypen
-Überarbeitung Inventar Benutzeroberfläche
-Ausrüstung hinzugefügt
-Hinzufügen von Spitzhacke als Gegenstand
-Steuerung der Raumzahl
+**_(22.05.2025 - 05.06.2025)_**
+## Ziele:
+* Visuelle Darstellung der Gegner
+* Verschiedene Varianten von Gegnern
+* Hinzufügen eines weiteren Minispiels
+* Nachverfolgung von besuchten Räumen bei neuer Dungeongenerierung
+* Türschließmechanismus für Raumtypen
+* Überarbeitung Inventar Benutzeroberfläche
+* Ausrüstung hinzugefügt
+* Hinzufügen von Spitzhacke als Gegenstand
+* Steuerung der Raumzahl
 
-Ergebnisse:
+## Ergebnisse:
 Die Gegner haben abhängig von ihren Typen entsprechende 3D-Modelle bekommen, um diese besser unterscheiden zu können, wenn diese verwendet werden. 
 
 Es wurden neue Varianten von Gegnertypen eingebunden, Big Stalker und Shooter. 
@@ -212,15 +212,15 @@ Da die Möglichkeit Gegenstände auszurüsten und somit Ausrüstung möglich gem
 Es wurde die Spitzhacke zum einreißen von Mauern hinzugefügt und über den Weg mithilfe eines minimalen Spannbaums im nächstgelegenen Itemraum instanziiert.
 ***
 # Sprint 13
-(06.06.2025 - 15.06.2025)
-Ziele:
-Gegner sind besiegbar
-Weitere Gegnertypen hinzufügen
-Wände zerstörbar machen
-Bossraum Türen bleiben geschlossen
-ItemInstance als abstract ScriptableObject 
+**_(06.06.2025 - 15.06.2025)_**
+## Ziele:
+* Gegner sind besiegbar
+* Weitere Gegnertypen hinzufügen
+* Wände zerstörbar machen
+* Bossraum Türen bleiben geschlossen
+* ItemInstance als abstract ScriptableObject 
 
-Ergebnisse:
+## Ergebnisse:
 Da bisher nur Platzhalter in der Schadenslogik verwendet wurden, mussten die neuen Gegner ebenfalls mit der Logik des Schadenerleidens und -zufügens verbunden werden. 
 
 Für mehr Variation bei den Gegnern wurde ein Typ hinzugefügt, welcher hinzugefügt, die schwächere Duplikate von sich erzeugen können (Spawner). Ein weiterer neuer Gegnertyp kann sich schnell mit kleineren Teleports in Richtung des Spielers bewegen. Zuletzt wurde eine Variante hinzugefügt, welche sich nur dem Spieler nähert, wenn er diesen auch sieht.
@@ -232,35 +232,35 @@ Die Funktionalität, dass solange kein Schlüssel zur Tür eines Bossraums ausge
 In unseren Skripten hat sich ergeben, aufgrund der Möglichkeiten hinsichtlich Funktionalitäten und Verwendung, dass wir aus der Klasse ItemInstance ein ScriptableObject machen, um diese leichter instanziieren und variieren zu können.
 ***
 # Sprint 14
-(16.06.2025 - 21.06.2025)
-Ziele:
-Instanziierung von Gegenständen in neuer Dungeongenerierung
-Icons für Ausrüstungsplätze
+**_(16.06.2025 - 21.06.2025)_**
+## Ziele:
+* Instanziierung von Gegenständen in neuer Dungeongenerierung
+* Icons für Ausrüstungsplätze
 
-Ergebnisse:
+## Ergebnisse:
 Durch die neue Generierung des Dungeons und dessen Räume, musste die Gegenstandsplatzierung und -instanziierung neu implementiert werden. Man hat in den Räumen die kürzeste Distanz zu den Nachbarn ausgewählt, diese halbiert und mit einem Sicherheitsfaktoren versehen, um zu gewährleisten, dass man sicher im Raum bleibt, wenn man etwas positionieren möchte. 
 
 Um zu erkennen, welche Art von Ausrüstung auf welchen Platz gehört, wurden selbst erstellte Platzhalterbilder in das Ausrüstungsinventar eingebaut.
 ***
 # Sprint 15
-(22.06.2025 - 28.06.2025)
-Ziele:
-Erweiterung der Erscheinungslogik um Gegner- und Minispielinstanziierung
-Finalisierung des Inventarsystems
+**_(22.06.2025 - 28.06.2025)_**
+## Ziele:
+* Erweiterung der Erscheinungslogik um Gegner- und Minispielinstanziierung
+* Finalisierung des Inventarsystems
 
-Ergebnisse:
+## Ergebnisse:
 Die Instanziierungslogik für Objekte wurde nun erweitert, um Gegner und Minispiele zufällig erscheinen zu lassen. Hierfür wurden die Klassen EnemySpawnerVoronoi und MiniGameSpawnerVoronoi erstellt.
 
 Das Inventarsystem wurde soweit fertiggestellt, dass es verwendbar ist mit den neuen Klassen Item und es auch mit Ausrüstung funktioniert. Ausrüstung hat die Klasse Equipment bekommen, um die Zuordnung im Inventar zu erleichtern von Programmiererseite.
 ***
 # Sprint 16
-(29.06.2025 - 06.07.2025)
-Ziele:
-Bossraumschlüssel hinzufügen
-kleinere Codesäuberungen
-Refactoring von InventoryManager
+**_(29.06.2025 - 06.07.2025)_**
+## Ziele:
+* Bossraumschlüssel hinzufügen
+* kleinere Codesäuberungen
+* Refactoring von InventoryManager
 
-Ergebnisse:
+## Ergebnisse:
 Der Bossraumschlüssel wurde ganzheitlich hinzugefügt, das bedeutet, dass sowohl 3D-Modell, ein Bild für das Inventar und das entsprechende Skript implementiert wurden.
 
 Es haben auch kleinere Codesäuberungen stattgefunden, so wurde aus der Klasse Inventory_V3 die Klasse Inventory im gesamten Projekt oder auch an diversen Stellen Kommentare hinzugefügt. 
@@ -268,16 +268,16 @@ Es haben auch kleinere Codesäuberungen stattgefunden, so wurde aus der Klasse I
 Im gleichen Zuge wurde das Skript des InventoryManager verbessert, sodass er jetzt bei seinen Membervariablen Kommentare hat, wofür diese sind, die Funktionen wurden ebenfalls kommentiert und diverse kleinere Funktionen hinzugefügt, um die Les- und Wartbarkeit zu erhöhen.
 *** 
 # Sprint 17
-(07.07.2025 - 13.07.2025)
-Ziele:
-Lebenspunktestand visuell untermalen mit Vignette
-Lebenspunktebalken einbauen
-Dungeonkarte einbauen
-Bossraumtür erkennbar machen
-Spitzhacke visuelle und codeseitige Grundlage
-Anpassen der Säulentrefferbox
+**_(07.07.2025 - 13.07.2025)_**
+## Ziele:
+* Lebenspunktestand visuell untermalen mit Vignette
+* Lebenspunktebalken einbauen
+* Dungeonkarte einbauen
+* Bossraumtür erkennbar machen
+* Spitzhacke visuelle und codeseitige Grundlage
+* Anpassen der Säulentrefferbox
 
-Ergebnisse:
+## Ergebnisse:
 Der Lebenspunktestand des Spielers wurde visuell untermalt mit Hilfe einer Vignette, die auf das Bild gelegt wird und je nach Lebenspunktestand etwas mehr Bedrohlichkeit der Situation darstellt. 
 
 Ein Lebenspunktebalken wurde in der generellen Benutzeroberfläche hinzugefügt, damit der Spieler sehen kann, wie viele Lebenspunkte er im Verhältnis zum maximalen Leben hat. 
@@ -291,24 +291,24 @@ Einer der Schlüsselgegenstände, die Spitzhacke, haben mit einem 3D-Modell, Bil
 Beim Testen des Spiels ist aufgefallen, dass manchmal der Durchgang durch eine Tür verhindert wird. Das lag daran, dass die Türen sehr nah an Säulen waren, welche eine größere Kollisionsbox hatten, als notwendig und somit den Spieler daran hinderten, die Tür durchqueren zu können. 
 ***
 # Sprint 18
-(14.07.2025 - 20.07.2025)
-Ziele:
-Spitzhacken Interaktion mit zerstörbaren Wänden
-Statuswerte einbauen
+**_(14.07.2025 - 20.07.2025)_**
+## Ziele:
+* Spitzhacken Interaktion mit zerstörbaren Wänden
+* Statuswerte einbauen
 
-Ergebnisse:
+## Ergebnisse:
 Nachdem die Spitzhacke im vorherigen Sprint ins Projekt gekommen ist, wurde in diesem Sprint die Interaktion mit den zerstörbaren Wänden eingebaut, sodass man sich nun durch den Dungeon auch durch diese Wände bewegen kann.
 
 Es wurde auch eine Klasse implementiert, die Statuswerte speichert und diese aktualisiert.
 ***
 # Sprint 19
-(21.07.2025 - 25.07.2025)
-Ziele:
-Gegenstand kenntlich machen mit Hilfe eines Shaders um 3D-Objekt in der Szene
-Statuswerte global verwendbar machen
-Entfernen alter Lebenspunkteklassen
+**_(21.07.2025 - 25.07.2025)_**
+## Ziele:
+* Gegenstand kenntlich machen mit Hilfe eines Shaders um 3D-Objekt in der Szene
+* Statuswerte global verwendbar machen
+* Entfernen alter Lebenspunkteklassen
 
-Ergebnisse:
+## Ergebnisse:
 Nachdem Gegenstände manchmal nicht erkennbar waren aufgrund ihrer 3D-Modelle, wurden diese um einen Shader erweitert.
 
 Das Statuswert Objekt wurde vom Spieler auch auf Gegner ausgeweitet, um die Werte besser steuern und ansprechen zu können.
@@ -316,16 +316,16 @@ Das Statuswert Objekt wurde vom Spieler auch auf Gegner ausgeweitet, um die Wert
 Aus vorherigen Aufgaben waren noch Dateien und Klassen vorhanden, die nicht mehr unseren Programmcode-Ansprüchen genügten und mangelhaft funktional waren, wurden diese aufgrund des neu eingeführten Statuswertobjekts hinausgeworfen. 
 ***
 # Sprint 20
-(26.07.2025 - 03.08.2025)
-Ziele:
-In VoronoiGenerator den globalen Initiierungswert für Zufallswerte verwenden
-Seltenheitsfarbe des Gegenstandes bei Shader in 3D-Szene verwenden
-neue Vorlage für Projektile
-Einbauen von unterschiedlichen Skyboxen
-Anpassung des globalen Lichts an Shader des Bodens
-Grundlegende Struktur der Speicherliste
+**_(26.07.2025 - 03.08.2025)_**
+## Ziele:
+* In VoronoiGenerator den globalen Initiierungswert für Zufallswerte verwenden
+* Seltenheitsfarbe des Gegenstandes bei Shader in 3D-Szene verwenden
+* neue Vorlage für Projektile
+* Einbauen von unterschiedlichen Skyboxen
+* Anpassung des globalen Lichts an Shader des Bodens
+* Grundlegende Struktur der Speicherliste
 
-Ergebnisse:
+## Ergebnisse:
 In der Klasse VoronoiGenerator wurden die sehr früh angelegten Shader verwendet zur Veränderung der Darstellung des Bodens und um auch die Erscheinung dieser deterministisch zu machen, musste der Initiierungswert auch hier Einzug finden.
 
 Da die Gegenstände unterschiedliche Seltenheiten haben und das im Vorfeld nicht erkennbar war, welche Gegenstände selten sind und welche nicht, wurde die Shaderfarbe an die Farbe der Seltenheit für das Inventar angepasst. 
@@ -339,13 +339,13 @@ Das globale Licht innerhalb des Dungeons wurde auch durch das Skript angesteuert
 Das Thema Speicherstand stand schon länger auf der Liste der Themen, die wir besprechen und angehen mussten und haben es angegangen und uns darauf geeinigt, welche Sachen definitiv gespeichert werden müssen, welche vernachlässigbar sind. Somit haben wir uns auf eine grundlegende Struktur geeinigt, die Umsetzung erfolgt im nächsten Sprint.
 ***
 # Sprint 21
-(04.08.2025 - 17.08.2025)
+**_(04.08.2025 - 17.08.2025)_**
 Ziel dieses Sprints war es, sich ausschließlich auf das Speichersystem zu fokussieren. Dadurch, dass an vielen Stellen Zufallswerte verwendet wurden und das ein ziemlich komplexes Thema ist, wollten wir das als Gruppe in gemeinsamen Meetings angehen. 
 
 In den nachfolgenden Sprints ging es darum, weitere Fehlverhalten zu beheben, da die Kernfunktionalitäten, bis auf wenige Ausnahmen, bereits vorhanden sind.
 ***
 # Sprint 22
-(18.08.2025 - 24.08.2025)
+**_(18.08.2025 - 24.08.2025)_**
 Ziel dieses Sprints ist es möglichst viele unerwünschte Verhaltensweisen und Bugs zu finden und diese zu beheben, die uns während des Spielens aufgefallen sind. Ebenfalls wollen wir die letzten fehlenden Aufgaben abschließen. 
 
 Ergebnisse:
@@ -356,10 +356,11 @@ Es gibt Gegenstände, die instanziiert werden müssen und diese sollten exakt ei
 Um das Leben des Spielers wieder auffüllen zu können, haben wir einen Lebenspunktetrank in das Spiel eingefügt und zu den Elementen hinzugefügt, die im Dungeon erscheinen können.
 ***
 # Sprint 23
-(25.08.2025 - 03.09.2025)
-Da wir mit den offenen Punkten unserer Liste im letzten Sprint nicht fertig geworden sind, haben wir in diesem Sprint mit der Abarbeitung dieser weitergemacht. Entsprechend gestaltet sich unser Ziel, in diesem Sprint diese vollständig abzuarbeiten.
+**_(25.08.2025 - 03.09.2025)_**
+## Ziel:
+* Da wir mit den offenen Punkten unserer Liste im letzten Sprint nicht fertig geworden sind, haben wir in diesem Sprint mit der Abarbeitung dieser weitergemacht. Entsprechend gestaltet sich unser Ziel, in diesem Sprint diese vollständig abzuarbeiten.
 
-Ergebnisse:
+## Ergebnisse:
 Bis zu diesem Sprint war noch kein Verhalten implementiert, sollte die Lebenspunkte des Spieler auf 0 sinken. Wir haben somit ein Fenster eingebaut, welches anzeigt, dass das Spiel vorbei ist, da man gestorben ist. Im Anschluss hat man die Möglichkeit, seinen letzten Speicherpunkt erneut zu laden, ein neues Spiel zu starten oder das Spiel zu verlassen.
 
 Da die Türen verschlossen werden, sollte man in einen Fragenminispielraum kommen, öffnen sich diese nun nach erfolgreichem Absolvieren der Fragen.
@@ -383,21 +384,20 @@ Zur Bestimmung der zu zeichnenden Glyphe wurde ein sammelbarer Gegenstand in das
 Nachdem das Statuswertobjekt sowohl beim Spieler, als auch bei Gegnern eingeführt wurde, ist uns aufgefallen, dass es einige Unregelmäßigkeiten in der Lebenspunkteberechnung gab, wenn ein Gegner mit dem Spieler kollidiert. Daraufhin haben wir die Interaktionsskripte PlayerInteraction und EnemyInteraction korrigieren müssen, damit die Werte korrekt aktualisiert werden. 
 ***
 # Sprint 24
-(04.09.2025 - 10.09.2025)
-Ziele:
-Hinzufügen von Vegetation in Dungeon
-Levelfortschritt hinzufügen
-Korrektur der Spielerfigur
-Hinzufügen verschiedener Heilungstränke
-Koppelung von tatsächlicher und hinterlegter Spielergeschwindigkeit
-Skalierung von Werten anhand des Levels
-Hinzufügen von Levelfortschrittanzeige
-Ausschluss von Überlagerung mehrer Benutzeroberflächen
-Korrektur von kürzester Weg zu Gegenstandsraum
-Abspeichern des Fortschritts von Minispielen
+**_(04.09.2025 - 10.09.2025)_**
+## Ziele:
+* Hinzufügen von Vegetation in Dungeon
+* Levelfortschritt hinzufügen
+* Korrektur der Spielerfigur
+* Hinzufügen verschiedener Heilungstränke
+* Koppelung von tatsächlicher und hinterlegter Spielergeschwindigkeit
+* Skalierung von Werten anhand des Levels
+* Hinzufügen von Levelfortschrittanzeige
+* Ausschluss von Überlagerung mehrer Benutzeroberflächen
+* Korrektur von kürzester Weg zu Gegenstandsraum
+* Abspeichern des Fortschritts von Minispielen
 
-Ergebnisse:
-
+## Ergebnisse:
 Da der Dungeon an einigen Stellen etwas leer ausgesehen hat, haben wir uns dazu entschieden, die Darstellung etwas zu verbessern, indem Pflanzen im Dungeon hinzugefügt werden.
 
 Um ein Gefühl von Belohnung beim Spieler zu erzeugen, haben wir in diesem Sprint den Levelfortschritt hinzugefügt und ebenfalls eine Anzeige in den Pause- und Spielendebildschirm dafür eingebaut, damit ersichtlich ist, in welchem Level man sich befindet beziehungsweise wie weit man gekommen ist. Gleichzeitig haben wir auch eine Skalierung von Werten bei Gegnern und Bossen hinzugefügt, damit sich das Fortschreiten auch umfassender anfühlt. 
@@ -417,12 +417,12 @@ Der kürzeste Weg zum nächstgelegenen Itemraum, um dort die Spitzhacke erschein
 Da die Minispiele bei speichern innerhalb eines Levels neu gespielt werden mussten, haben wir sie daraufhin in unsere Liste der zu speichernden Zustände aufgenommen, damit der Spieler nicht beim Laden eines Spielstandes dazu gezwungen wird Minispiele erneut absolvieren zu müssen. 
 ***
 # Sprint 25 (finaler Sprint)
-(11.09.2025 - 25.09.2025)
-Ziele:
-Zusammenführung der Dokumentation des Codes 
-Entfernen von nicht mehr notwendigen Paketen und Codeteilen
+**_(11.09.2025 - 25.09.2025)_**
+## Ziele:
+* Zusammenführung der Dokumentation des Codes 
+* Entfernen von nicht mehr notwendigen Paketen und Codeteilen
 
-Ergebnisse:
+## Ergebnisse:
 Der Programmcode wurde im vorherigen Sprint mit Kommentaren versehen. In diesem Sprint war die Zusammenführung davon notwendig, da es in manchen Dateien Veränderungen von zwei oder mehr Personen gab und dies mit Vorsicht zu lösen gilt.
 
 Im Anschluss an die Zusammenführung wurden Codeteile und eingebaute Pakete entfernt, die nicht mehr Verwendung im Projekt gefunden haben. Dies erleichtert die Übersicht im Projekt zu bewahren. 
